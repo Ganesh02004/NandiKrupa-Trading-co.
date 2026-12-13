@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{{ fa.name }}{% endblock %}
+{% block content %}
+<div class="erp-card mb-3">
+  <div class="page-head mb-0"><div class="obj-icon bg-obj-account"><i class="bi {% if fa.is_cash %}bi-cash-stack{% else %}bi-bank{% endif %}"></i></div>
+    <div><p class="eyebrow">{{ fa.get_account_type_display }} · {{ fa.ledger_account.code }}</p><h1>{{ fa.name }}</h1></div>
+    <div class="actions">
+      <button class="btn btn-neutral" onclick="window.print()"><i class="bi bi-printer"></i> {% trans "Print" %}</button>
+      {% if access.cashbank >= 2 %}<a class="btn btn-primary" href="{% url 'accounting:fa_edit' fa.pk %}"><i class="bi bi-pencil"></i> {% trans "Edit" %}</a>{% endif %}
+    </div></div>
+  <div class="highlights">
+    <div><div class="hl-label">{% trans "Current balance" %}</div><div class="hl-value fs-5 {% if balance < 0 %}neg{% endif %}">{{ balance|money }}</div></div>
+    <div><div class="hl-label">{% trans "Bank name" %}</div><div class="hl-value">{{ fa.bank_name|default:"—" }}</div></div>
+    <div><div class="hl-label">{% trans "Account number / reference" %}</div><div class="hl-value font-monospace">{{ fa.masked_number|default:"—" }}</div></div>
+    <div><div class="hl-label">{% trans "Opening balance" %}</div><div class="hl-value">{{ fa.opening_balance|money }} · {{ fa.opening_date|bizdate }}</div></div>
+    {% for cf in custom_fields %}<div><div class="hl-label">{{ cf.label }}</div><div class="hl-value">{{ fa|custom_value:cf|default:"—" }}</div></div>{% endfor %}
+  </div>
+</div>
+<div class="erp-card">
+  <div class="erp-card-header flex-wrap"><h2>{% if fa.is_cash %}{% trans "Cash book" %}{% else %}{% trans "Bank book" %}{% endif %}</h2><div class="ms-auto">{% include "partials/date_filter.html" %}</div></div>
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Journal no." %}</th><th>{% trans "Description" %}</th><th>{% trans "Party" %}</th>
+      <th class="num">{% trans "Money in" %}</th><th class="num">{% trans "Money out" %}</th><th class="num">{% trans "Balance" %}</th></tr></thead>
+    <tbody>
+      <tr class="fw-semibold"><td colspan="6">{% trans "Opening balance" %}</td><td class="num">{{ opening|amount }}</td></tr>
+      {% for r in rows %}<tr><td>{{ r.line.entry.date|bizdate }}</td>
+        <td>{% if access.accounting %}<a href="{% url 'accounting:journal_detail' r.line.entry.pk %}">{{ r.line.entry.number }}</a>{% else %}{{ r.line.entry.number }}{% endif %}</td>
+        <td>{{ r.line.entry.description }}{% if r.line.entry.status == "REVERSED" %} <span class="badge text-bg-warning">{% trans "Reversed" %}</span>{% endif %}</td>
+        <td>{{ r.line.party|default:"" }}</td>
+        <td class="num pos">{% if r.line.debit %}{{ r.line.debit|amount }}{% endif %}</td><td class="num neg">{% if r.line.credit %}{{ r.line.credit|amount }}{% endif %}</td>
+        <td class="num">{{ r.balance|amount }}</td></tr>
+      {% empty %}<tr><td colspan="7" class="empty-state">{% trans "No transactions in this period." %}</td></tr>{% endfor %}
+      <tr class="fw-bold border-top"><td colspan="4">{% trans "Totals and closing balance" %}</td><td class="num">{{ total_in|amount }}</td><td class="num">{{ total_out|amount }}</td><td class="num">{{ closing|amount }}</td></tr>
+    </tbody></table></div>
+</div>
+{% endblock %}

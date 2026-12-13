@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-3">
+    <div class="erp-card">
+      <div class="erp-card-header"><i class="bi bi-gear"></i><h2>{% trans "Setup" %}</h2></div>
+      <div class="list-group list-group-flush setup-nav">
+        {% with n=request.resolver_match.url_name %}
+        <a class="list-group-item list-group-item-action {% if n == 'setup_home' %}active{% endif %}" href="{% url 'core:setup_home' %}"><i class="bi bi-house me-2"></i>{% trans "Setup home" %}</a>
+        {% if access.settings %}
+        <a class="list-group-item list-group-item-action {% if n == 'business_settings' %}active{% endif %}" href="{% url 'core:business_settings' %}"><i class="bi bi-building me-2"></i>{% trans "Company settings" %}</a>
+        <a class="list-group-item list-group-item-action {% if 'custom_field' in n %}active{% endif %}" href="{% url 'core:custom_field_list' %}"><i class="bi bi-ui-checks me-2"></i>{% trans "Object manager (custom fields)" %}</a>
+        <a class="list-group-item list-group-item-action {% if 'sequence' in n %}active{% endif %}" href="{% url 'core:sequence_list' %}"><i class="bi bi-123 me-2"></i>{% trans "Document numbering" %}</a>
+        {% endif %}
+        {% if access.accounting %}<a class="list-group-item list-group-item-action" href="{% url 'accounting:account_list' %}"><i class="bi bi-diagram-3 me-2"></i>{% trans "Chart of accounts" %}</a>{% endif %}
+        {% if access.users %}
+        <a class="list-group-item list-group-item-action {% if 'user' in n %}active{% endif %}" href="{% url 'core:user_list' %}"><i class="bi bi-person-gear me-2"></i>{% trans "Users" %}</a>
+        <a class="list-group-item list-group-item-action {% if 'role' in n %}active{% endif %}" href="{% url 'core:role_list' %}"><i class="bi bi-shield-lock me-2"></i>{% trans "Roles and permissions" %}</a>
+        {% endif %}
+        {% if access.settings %}<a class="list-group-item list-group-item-action {% if n == 'audit_list' %}active{% endif %}" href="{% url 'core:audit_list' %}"><i class="bi bi-clock-history me-2"></i>{% trans "Audit log" %}</a>{% endif %}
+        {% endwith %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-9">{% block setup_content %}{% endblock %}</div>
+</div>
+{% endblock %}

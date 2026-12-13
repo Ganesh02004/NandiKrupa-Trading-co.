@@ -1,0 +1,7 @@
+{% load i18n %}<form method="get" class="d-flex flex-wrap gap-2 align-items-end">
+  {% for k, v in request.GET.items %}{% if k != "from" and k != "to" and k != "page" %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+  <div><label class="form-label mb-0">{% trans "From" %}</label><input type="date" name="from" class="form-control form-control-sm" value="{{ request.GET.from }}"></div>
+  <div><label class="form-label mb-0">{% trans "To" %}</label><input type="date" name="to" class="form-control form-control-sm" value="{{ request.GET.to }}"></div>
+  <button class="btn btn-sm btn-neutral"><i class="bi bi-funnel"></i> {% trans "Apply" %}</button>
+  {% if request.GET.from or request.GET.to %}<a class="btn btn-sm btn-link" href="?{% for k, v in request.GET.items %}{% if k != 'from' and k != 'to' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}">{% trans "Clear" %}</a>{% endif %}
+</form>

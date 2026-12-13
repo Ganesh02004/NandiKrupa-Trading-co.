@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "New journal" %}{% endblock %}
+{% block content %}
+<form method="post" class="erp-card" id="jform" data-confirm="{% trans 'Post this journal? Posted journals cannot be edited, only reversed.' %}">{% csrf_token %}
+  <div class="page-head mb-0"><div class="obj-icon bg-obj-journal"><i class="bi bi-journal-plus"></i></div>
+    <div><p class="eyebrow">{% trans "Accounting" %}</p><h1>{% trans "New journal" %}</h1></div></div>
+  <div class="erp-card-body pt-0">
+    {% include "partials/form_errors.html" with form=header %}
+    {% if formset.non_form_errors %}<div class="alert alert-danger py-2">{{ formset.non_form_errors }}</div>{% endif %}
+    {{ header.idempotency_key }}
+    <div class="row">
+      <div class="col-md-3">{% include "partials/field.html" with field=header.date %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=header.description %}</div>
+      <div class="col-md-3">{% include "partials/field.html" with field=header.reference %}</div>
+    </div>
+    {{ formset.management_form }}
+    <div class="table-responsive"><table class="table table-erp" id="lines">
+      <thead><tr><th style="min-width:220px">{% trans "Account" %}</th><th style="min-width:180px">{% trans "Party" %}</th><th>{% trans "Description" %}</th>
+        <th class="num" style="width:150px">{% trans "Debit" %}</th><th class="num" style="width:150px">{% trans "Credit" %}</th><th></th></tr></thead>
+      <tbody>{% for f in formset %}<tr class="line">
+        <td>{{ f.account }}{% for e in f.non_field_errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>
+        <td>{{ f.party }}</td><td>{{ f.description }}</td><td>{{ f.debit }}{{ f.debit.errors }}</td><td>{{ f.credit }}{{ f.credit.errors }}</td>
+        <td><button type="button" class="btn btn-sm btn-link text-danger del" aria-label="{% trans 'Remove line' %}"><i class="bi bi-x-lg"></i></button></td></tr>{% endfor %}</tbody>
+      <tfoot><tr class="fw-bold"><td colspan="3"><button type="button" class="btn btn-sm btn-neutral" id="addLine"><i class="bi bi-plus"></i> {% trans "Add line" %}</button></td>
+        <td class="num" id="tDebit">0.00</td><td class="num" id="tCredit">0.00</td><td></td></tr>
+        <tr><td colspan="6" class="text-end small" id="diffMsg"></td></tr></tfoot>
+    </table></div>
+  </div>
+  <div class="sticky-actions">
+    <a class="btn btn-neutral" href="{% url 'accounting:journal_list' %}">{% trans "Cancel" %}</a>
+    <button class="btn btn-primary" type="submit" id="postBtn">{% trans "Post journal" %}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const body = document.querySelector("#lines tbody"), total = document.getElementById("id_lines-TOTAL_FORMS");
+  // Work in paise (integers) so totals are exact
+  const paise = v => Math.round((parseFloat(v) || 0) * 100);
+  const fmt = p => (p / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function recalc() {
+    let d = 0, c = 0;
+    body.querySelectorAll(".amt-debit").forEach(i => d += paise(i.value));
+    body.querySelectorAll(".amt-credit").forEach(i => c += paise(i.value));
+    document.getElementById("tDebit").textContent = fmt(d);
+    document.getElementById("tCredit").textContent = fmt(c);
+    const msg = document.getElementById("diffMsg");
+    if (d === c && d > 0) { msg.innerHTML = '<span class="pos"><i class="bi bi-check2-circle"></i> {% trans "Balanced" as t %}{{ t|escapejs }}</span>'; }
+    else { msg.innerHTML = '<span class="neg">{% trans "Difference" as t %}{{ t|escapejs }}: ' + fmt(Math.abs(d - c)) + '</span>'; }
+    document.getElementById("postBtn").disabled = !(d === c && d > 0);
+  }
+  function renumber() {
+    body.querySelectorAll("tr.line").forEach((tr, i) => tr.querySelectorAll("[name]").forEach(el => {
+      el.name = el.name.replace(/lines-\d+-/, "lines-" + i + "-"); el.id = "id_" + el.name;
+    }));
+    total.value = body.querySelectorAll("tr.line").length;
+  }
+  document.getElementById("addLine").addEventListener("click", () => {
+    const tr = body.querySelector("tr.line").cloneNode(true);
+    tr.querySelectorAll("input").forEach(i => i.value = ""); tr.querySelectorAll("select").forEach(s => s.selectedIndex = 0);
+    tr.querySelectorAll(".invalid-feedback").forEach(e => e.remove());
+    body.appendChild(tr); renumber(); recalc();
+  });
+  body.addEventListener("click", e => {
+    const b = e.target.closest(".del"); if (!b) return;
+    if (body.querySelectorAll("tr.line").length > 2) { b.closest("tr").remove(); renumber(); recalc(); }
+  });
+  body.addEventListener("input", e => {
+    if (e.target.classList.contains("amt-debit") && e.target.value) e.target.closest("tr").querySelector(".amt-credit").value = "";
+    if (e.target.classList.contains("amt-credit") && e.target.value) e.target.closest("tr").querySelector(".amt-debit").value = "";
+    recalc();
+  });
+  recalc();
+})();
+</script>
+{% endblock %}

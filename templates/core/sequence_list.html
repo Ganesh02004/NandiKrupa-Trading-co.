@@ -1,0 +1,12 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Document numbering" %}{% endblock %}
+{% block setup_content %}
+<div class="erp-card">
+  <div class="erp-card-header"><h2>{% trans "Document numbering" %}</h2></div>
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Document type" %}</th><th>{% trans "Prefix" %}</th><th>{% trans "Next number" %}</th><th>{% trans "Next document will be" %}</th><th></th></tr></thead>
+    <tbody>{% for s in sequences %}<tr><td class="fw-semibold">{{ s.label }}</td><td class="font-monospace">{{ s.prefix }}</td><td>{{ s.next_number }}</td><td class="font-monospace">{{ s.preview }}</td>
+      <td>{% if access.settings >= 2 %}<a class="btn btn-sm btn-link" href="{% url 'core:sequence_edit' s.pk %}">{% trans "Edit" %}</a>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

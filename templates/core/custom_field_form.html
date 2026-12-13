@@ -1,0 +1,31 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Custom field" %}{% endblock %}
+{% block setup_content %}
+<form method="post" class="erp-card" novalidate>{% csrf_token %}
+  <div class="erp-card-header"><h2>{% if cf.pk %}{{ cf.label }}{% else %}{% trans "New field" %}{% endif %}</h2></div>
+  <div class="erp-card-body">
+    {% include "partials/form_errors.html" %}
+    <div class="row">
+      <div class="col-md-6">{% include "partials/field.html" with field=form.entity %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.field_type %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.label_en %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.label_kn %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.key %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.help_text %}</div>
+      <div class="col-md-12" id="choicesWrap">{% include "partials/field.html" with field=form.choices %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.order %}</div>
+      <div class="col-md-8 pt-md-4">
+        {% include "partials/field.html" with field=form.required %}
+        {% include "partials/field.html" with field=form.show_in_list %}
+        {% include "partials/field.html" with field=form.is_active %}
+      </div>
+    </div>
+    <p class="small text-body-secondary"><i class="bi bi-info-circle"></i> {% trans "To hide a field, mark it inactive. Saved values are kept." %}</p>
+  </div>
+  <div class="sticky-actions"><a class="btn btn-neutral" href="{% url 'core:custom_field_list' %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+(function(){const t=document.getElementById("id_field_type"),w=document.getElementById("choicesWrap");
+ function f(){w.style.display=t.value==="select"?"":"none";} t.addEventListener("change",f); f();})();
+</script>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}403{% endblock %}
+{% block content %}<div class="erp-card empty-state mt-4"><i class="bi bi-shield-lock"></i><h1 class="h4">403</h1><p>{% trans "You do not have access to this page." %}</p><a class="btn btn-primary" href="/">{% trans "Go to Dashboard" %}</a></div>{% endblock %}

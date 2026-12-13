@@ -1,0 +1,1203 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Business ERP 1.0\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, python-format
+msgid "%(a)s–%(b)s of %(n)s"
+msgstr "%(n)s ರಲ್ಲಿ %(a)s–%(b)s"
+
+msgid "A field with this API name already exists."
+msgstr "ಈ API ಹೆಸರಿನ ಕ್ಷೇತ್ರ ಈಗಾಗಲೇ ಇದೆ."
+
+msgid "A journal needs at least two lines."
+msgstr "ಜರ್ನಲ್‌ಗೆ ಕನಿಷ್ಠ ಎರಡು ಸಾಲುಗಳು ಬೇಕು."
+
+msgid "A line cannot have both debit and credit."
+msgstr "ಒಂದು ಸಾಲಿನಲ್ಲಿ ಡೆಬಿಟ್ ಮತ್ತು ಕ್ರೆಡಿಟ್ ಎರಡೂ ಇರಬಾರದು."
+
+msgid ""
+"A new journal with opposite amounts will be posted. The original stays "
+"visible. This cannot be undone."
+msgstr ""
+"ವಿರುದ್ಧ ಮೊತ್ತಗಳ ಹೊಸ ಜರ್ನಲ್ ಪೋಸ್ಟ್ ಆಗುತ್ತದೆ. ಮೂಲ ನಮೂದು ಕಾಣಿಸುತ್ತಲೇ ಇರುತ್ತದೆ. "
+"ಇದನ್ನು ರದ್ದು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "A reason is required to reverse a journal."
+msgstr "ಜರ್ನಲ್ ಹಿಮ್ಮುಖಗೊಳಿಸಲು ಕಾರಣ ಅಗತ್ಯ."
+
+msgid "API name"
+msgstr "API ಹೆಸರು"
+
+msgid "Access level"
+msgstr "ಪ್ರವೇಶ ಮಟ್ಟ"
+
+msgid "Account"
+msgstr "ಖಾತೆ"
+
+#, python-format
+msgid "Account %(a)s is inactive."
+msgstr "ಖಾತೆ %(a)s ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ."
+
+msgid "Account created."
+msgstr "ಖಾತೆ ರಚಿಸಲಾಗಿದೆ."
+
+msgid "Account details"
+msgstr "ಖಾತೆಯ ವಿವರಗಳು"
+
+msgid "Account name"
+msgstr "ಖಾತೆಯ ಹೆಸರು"
+
+msgid "Account number / reference"
+msgstr "ಖಾತೆ ಸಂಖ್ಯೆ / ಉಲ್ಲೇಖ"
+
+msgid "Account saved."
+msgstr "ಖಾತೆ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Account type"
+msgstr "ಖಾತೆಯ ಪ್ರಕಾರ"
+
+msgid "Accounting"
+msgstr "ಲೆಕ್ಕಪತ್ರ"
+
+msgid "Accounts"
+msgstr "ಖಾತೆಗಳು"
+
+msgid "Action"
+msgstr "ಕ್ರಿಯೆ"
+
+msgid "Active"
+msgstr "ಸಕ್ರಿಯ"
+
+#, python-format
+msgid "Activity from %(a)s to %(b)s"
+msgstr "%(a)s ರಿಂದ %(b)s ರವರೆಗಿನ ಚಟುವಟಿಕೆ"
+
+msgid "Add at least one picklist value."
+msgstr "ಕನಿಷ್ಠ ಒಂದು ಆಯ್ಕೆ ಮೌಲ್ಯ ಸೇರಿಸಿ."
+
+msgid "Add line"
+msgstr "ಸಾಲು ಸೇರಿಸಿ"
+
+msgid "Add staff and choose what each person can see."
+msgstr "ಸಿಬ್ಬಂದಿಯನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಪ್ರತಿಯೊಬ್ಬರು ಏನು ನೋಡಬಹುದು ಎಂದು ಆರಿಸಿ."
+
+msgid "Add your own fields to parties and accounts. No coding needed."
+msgstr ""
+"ಪಕ್ಷಗಾರರು ಮತ್ತು ಖಾತೆಗಳಿಗೆ ನಿಮ್ಮದೇ ಕ್ಷೇತ್ರಗಳನ್ನು ಸೇರಿಸಿ. ಕೋಡಿಂಗ್ ಬೇಕಿಲ್ಲ."
+
+msgid "Additional information"
+msgstr "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ"
+
+msgid "Address"
+msgstr "ವಿಳಾಸ"
+
+msgid "Administration"
+msgstr "ಆಡಳಿತ"
+
+msgid "Administrator"
+msgstr "ನಿರ್ವಾಹಕ"
+
+msgid "Administrator (full access to everything)"
+msgstr "ನಿರ್ವಾಹಕ (ಎಲ್ಲದಕ್ಕೂ ಪೂರ್ಣ ಪ್ರವೇಶ)"
+
+msgid "All"
+msgstr "ಎಲ್ಲಾ"
+
+msgid "All actions"
+msgstr "ಎಲ್ಲಾ ಕ್ರಿಯೆಗಳು"
+
+msgid "All active parties"
+msgstr "ಎಲ್ಲಾ ಸಕ್ರಿಯ ಪಕ್ಷಗಾರರು"
+
+msgid "All objects"
+msgstr "ಎಲ್ಲಾ ವಸ್ತುಗಳು"
+
+msgid "All statuses"
+msgstr "ಎಲ್ಲಾ ಸ್ಥಿತಿಗಳು"
+
+msgid "Allow negative stock (with warning)"
+msgstr "ಋಣಾತ್ಮಕ ದಾಸ್ತಾನಿಗೆ ಅನುಮತಿ (ಎಚ್ಚರಿಕೆಯೊಂದಿಗೆ)"
+
+msgid "Amount"
+msgstr "ಮೊತ್ತ"
+
+msgid "Amounts cannot be negative."
+msgstr "ಮೊತ್ತಗಳು ಋಣಾತ್ಮಕವಾಗಿರಬಾರದು."
+
+msgid "Apply"
+msgstr "ಅನ್ವಯಿಸಿ"
+
+msgid "Asset"
+msgstr "ಆಸ್ತಿ"
+
+msgid "Audit log"
+msgstr "ಲೆಕ್ಕಪರಿಶೋಧನಾ ದಾಖಲೆ"
+
+msgid "Balance"
+msgstr "ಶಿಲ್ಕು"
+
+msgid "Balance as of"
+msgstr "ಈ ದಿನಾಂಕದ ಶಿಲ್ಕು"
+
+#, python-format
+msgid "Balance as of %(d)s"
+msgstr "%(d)s ರಂತೆ ಶಿಲ್ಕು"
+
+msgid "Balance: Dr = they owe us, Cr = we owe them."
+msgstr "ಶಿಲ್ಕು: ಡೆ = ಅವರು ನಮಗೆ ಕೊಡಬೇಕು, ಕ್ರೆ = ನಾವು ಅವರಿಗೆ ಕೊಡಬೇಕು."
+
+msgid "Balanced"
+msgstr "ಸಮತೋಲಿತ"
+
+msgid "Bank balance"
+msgstr "ಬ್ಯಾಂಕ್ ಶಿಲ್ಕು"
+
+msgid "Bank book"
+msgstr "ಬ್ಯಾಂಕ್ ಪುಸ್ತಕ"
+
+msgid "Bank name"
+msgstr "ಬ್ಯಾಂಕ್ ಹೆಸರು"
+
+msgid "Basic information"
+msgstr "ಮೂಲ ಮಾಹಿತಿ"
+
+msgid "Business"
+msgstr "ವ್ಯಾಪಾರ"
+
+msgid "Business ERP"
+msgstr "ವ್ಯಾಪಾರ ERP"
+
+msgid "Business name"
+msgstr "ವ್ಯಾಪಾರದ ಹೆಸರು"
+
+msgid "Business settings"
+msgstr "ವ್ಯಾಪಾರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Cancel"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+#, python-format
+msgid "Cannot post to group account %(a)s. Choose a sub-account."
+msgstr "ಗುಂಪು ಖಾತೆ %(a)s ಗೆ ಪೋಸ್ಟ್ ಮಾಡಲಾಗದು. ಉಪ-ಖಾತೆಯನ್ನು ಆರಿಸಿ."
+
+msgid "Cash & Bank"
+msgstr "ನಗದು ಮತ್ತು ಬ್ಯಾಂಕ್"
+
+msgid "Cash and bank accounts"
+msgstr "ನಗದು ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆಗಳು"
+
+msgid "Cash book"
+msgstr "ನಗದು ಪುಸ್ತಕ"
+
+msgid "Cash in hand"
+msgstr "ಕೈಯಲ್ಲಿರುವ ನಗದು"
+
+msgid "Cash received vs cash paid"
+msgstr "ಬಂದ ಹಣ ಮತ್ತು ಕೊಟ್ಟ ಹಣ"
+
+msgid "Cash/Bank account"
+msgstr "ನಗದು/ಬ್ಯಾಂಕ್ ಖಾತೆ"
+
+msgid "Changes"
+msgstr "ಬದಲಾವಣೆಗಳು"
+
+msgid ""
+"Changing the opening balance reverses the old opening entry and posts a new "
+"one. Both stay in the history."
+msgstr ""
+"ಆರಂಭಿಕ ಶಿಲ್ಕು ಬದಲಿಸಿದರೆ ಹಳೆಯ ನಮೂದು ಹಿಮ್ಮುಖವಾಗಿ ಹೊಸದು ಪೋಸ್ಟ್ ಆಗುತ್ತದೆ. ಎರಡೂ "
+"ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ."
+
+msgid "Chart of accounts"
+msgstr "ಖಾತೆಗಳ ಪಟ್ಟಿ"
+
+msgid "Checkbox"
+msgstr "ಚೆಕ್‌ಬಾಕ್ಸ್"
+
+msgid "Choose an account."
+msgstr "ಖಾತೆಯನ್ನು ಆರಿಸಿ."
+
+msgid "Choose at least one role (customer, supplier, lender or other)."
+msgstr "ಕನಿಷ್ಠ ಒಂದು ಪಾತ್ರ ಆರಿಸಿ (ಗ್ರಾಹಕ, ಪೂರೈಕೆದಾರ, ಸಾಲದಾತ ಅಥವಾ ಇತರ)."
+
+msgid "City"
+msgstr "ನಗರ"
+
+msgid "Clear"
+msgstr "ತೆರವುಗೊಳಿಸಿ"
+
+msgid "Close"
+msgstr "ಮುಚ್ಚಿ"
+
+msgid "Code"
+msgstr "ಕೋಡ್"
+
+msgid "Company settings"
+msgstr "ಕಂಪನಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Confirm password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ"
+
+msgid "Contact details"
+msgstr "ಸಂಪರ್ಕ ವಿವರಗಳು"
+
+msgid "Contact person"
+msgstr "ಸಂಪರ್ಕ ವ್ಯಕ್ತಿ"
+
+msgid "Cr"
+msgstr "ಕ್ರೆ"
+
+msgid "Create & edit"
+msgstr "ರಚಿಸಿ ಮತ್ತು ತಿದ್ದಿ"
+
+msgid "Create the first party"
+msgstr "ಮೊದಲ ಪಕ್ಷಗಾರರನ್ನು ರಚಿಸಿ"
+
+msgid "Created"
+msgstr "ರಚಿಸಲಾಗಿದೆ"
+
+msgid "Created by"
+msgstr "ರಚಿಸಿದವರು"
+
+msgid "Credit"
+msgstr "ಕ್ರೆಡಿಟ್"
+
+msgid "Credit period (days)"
+msgstr "ಸಾಲದ ಅವಧಿ (ದಿನಗಳು)"
+
+msgid "Currency code"
+msgstr "ಕರೆನ್ಸಿ ಕೋಡ್"
+
+msgid "Currency decimal places"
+msgstr "ಕರೆನ್ಸಿ ದಶಮಾಂಶ ಸ್ಥಾನಗಳು"
+
+msgid "Currency symbol"
+msgstr "ಕರೆನ್ಸಿ ಚಿಹ್ನೆ"
+
+msgid "Current account"
+msgstr "ಚಾಲ್ತಿ ಖಾತೆ"
+
+msgid "Current balance"
+msgstr "ಪ್ರಸ್ತುತ ಶಿಲ್ಕು"
+
+msgid "Custom dates"
+msgstr "ಆಯ್ದ ದಿನಾಂಕಗಳು"
+
+msgid "Custom field"
+msgstr "ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರ"
+
+msgid "Customer"
+msgstr "ಗ್ರಾಹಕ"
+
+msgid "Customer receivables"
+msgstr "ಗ್ರಾಹಕರಿಂದ ಬರಬೇಕಾದದ್ದು"
+
+msgid "Customers"
+msgstr "ಗ್ರಾಹಕರು"
+
+msgid "Customers who owe us"
+msgstr "ನಮಗೆ ಕೊಡಬೇಕಾದ ಗ್ರಾಹಕರು"
+
+msgid "Customise your ERP"
+msgstr "ನಿಮ್ಮ ERP ಅನ್ನು ಹೊಂದಿಸಿ"
+
+msgid "Dark"
+msgstr "ಡಾರ್ಕ್"
+
+msgid "Dashboard"
+msgstr "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"
+
+msgid "Date"
+msgstr "ದಿನಾಂಕ"
+
+msgid "Date format"
+msgstr "ದಿನಾಂಕದ ಸ್ವರೂಪ"
+
+msgid "Debit"
+msgstr "ಡೆಬಿಟ್"
+
+msgid "Debits equal credits"
+msgstr "ಡೆಬಿಟ್ = ಕ್ರೆಡಿಟ್"
+
+msgid "Decimal number"
+msgstr "ದಶಮಾಂಶ ಸಂಖ್ಯೆ"
+
+msgid "Default loan day count"
+msgstr "ಡೀಫಾಲ್ಟ್ ಸಾಲದ ದಿನ ಎಣಿಕೆ"
+
+msgid "Default repayment allocation"
+msgstr "ಡೀಫಾಲ್ಟ್ ಮರುಪಾವತಿ ಹಂಚಿಕೆ"
+
+msgid "Deleted"
+msgstr "ಅಳಿಸಲಾಗಿದೆ"
+
+msgid "Description"
+msgstr "ವಿವರಣೆ"
+
+msgid "Details"
+msgstr "ವಿವರಗಳು"
+
+msgid "Difference"
+msgstr "ವ್ಯತ್ಯಾಸ"
+
+msgid "Digits"
+msgstr "ಅಂಕೆಗಳು"
+
+msgid "Display order"
+msgstr "ಪ್ರದರ್ಶನ ಕ್ರಮ"
+
+msgid "Document numbering"
+msgstr "ದಾಖಲೆ ಸಂಖ್ಯಾಕ್ರಮ"
+
+#, python-format
+msgid "Document numbering: %(s)s"
+msgstr "ದಾಖಲೆ ಸಂಖ್ಯಾಕ್ರಮ: %(s)s"
+
+msgid "Document type"
+msgstr "ದಾಖಲೆಯ ಪ್ರಕಾರ"
+
+msgid "Download CSV"
+msgstr "CSV ಡೌನ್‌ಲೋಡ್"
+
+msgid "Dr"
+msgstr "ಡೆ"
+
+msgid ""
+"Each loan agreement will be listed here when the Vendor Loans module is "
+"added (Phase 4). Loan balances are kept separate from trade payables."
+msgstr ""
+"ಮಾರಾಟಗಾರರ ಸಾಲ ವಿಭಾಗ (ಹಂತ 4) ಸೇರಿದ ನಂತರ ಪ್ರತಿ ಸಾಲ ಒಪ್ಪಂದ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ. "
+"ಸಾಲದ ಬಾಕಿಯನ್ನು ವ್ಯಾಪಾರ ಬಾಕಿಯಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿ ಇಡಲಾಗುತ್ತದೆ."
+
+msgid "Edit"
+msgstr "ತಿದ್ದಿ"
+
+#, python-format
+msgid "Edit %(n)s"
+msgstr "%(n)s ತಿದ್ದಿ"
+
+msgid "Edit account"
+msgstr "ಖಾತೆ ತಿದ್ದಿ"
+
+#, python-format
+msgid "Edit user: %(u)s"
+msgstr "ಬಳಕೆದಾರರನ್ನು ತಿದ್ದಿ: %(u)s"
+
+msgid "Email"
+msgstr "ಇಮೇಲ್"
+
+msgid "Enable tax fields"
+msgstr "ತೆರಿಗೆ ಕ್ಷೇತ್ರಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+
+msgid "Enter an amount greater than zero."
+msgstr "ಸೊನ್ನೆಗಿಂತ ಹೆಚ್ಚಿನ ಮೊತ್ತ ನಮೂದಿಸಿ."
+
+msgid "Enter either a debit or a credit, not both."
+msgstr "ಡೆಬಿಟ್ ಅಥವಾ ಕ್ರೆಡಿಟ್ ಒಂದನ್ನು ಮಾತ್ರ ನಮೂದಿಸಿ."
+
+msgid "Enter the opening balance date."
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕಿನ ದಿನಾಂಕ ನಮೂದಿಸಿ."
+
+msgid "Equity"
+msgstr "ಬಂಡವಾಳ"
+
+msgid "Expense"
+msgstr "ವೆಚ್ಚ"
+
+msgid "Expense breakdown"
+msgstr "ವೆಚ್ಚಗಳ ವಿಂಗಡಣೆ"
+
+msgid "Expenses"
+msgstr "ವೆಚ್ಚಗಳು"
+
+msgid "Expenses & Income"
+msgstr "ವೆಚ್ಚ ಮತ್ತು ಆದಾಯ"
+
+msgid "Export CSV"
+msgstr "CSV ರಫ್ತು"
+
+msgid "Field saved. It now appears on the form."
+msgstr "ಕ್ಷೇತ್ರ ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಅದು ಫಾರ್ಮ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ."
+
+msgid "Field type"
+msgstr "ಕ್ಷೇತ್ರದ ಪ್ರಕಾರ"
+
+msgid ""
+"Fields you add here appear straight away on the form, the record page, and "
+"(if you choose) as list columns and in CSV exports."
+msgstr ""
+"ಇಲ್ಲಿ ಸೇರಿಸಿದ ಕ್ಷೇತ್ರಗಳು ತಕ್ಷಣ ಫಾರ್ಮ್, ದಾಖಲೆ ಪುಟ ಮತ್ತು (ನೀವು ಆರಿಸಿದರೆ) "
+"ಪಟ್ಟಿಯ ಕಾಲಂ ಹಾಗೂ CSV ರಫ್ತಿನಲ್ಲಿ ಕಾಣುತ್ತವೆ."
+
+msgid "Filtered by account"
+msgstr "ಖಾತೆಯ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಲಾಗಿದೆ"
+
+msgid "Financial figures are hidden for your role."
+msgstr "ನಿಮ್ಮ ಪಾತ್ರಕ್ಕೆ ಹಣಕಾಸಿನ ಅಂಕಿಅಂಶಗಳನ್ನು ಮರೆಮಾಡಲಾಗಿದೆ."
+
+msgid "Financial year start month"
+msgstr "ಆರ್ಥಿಕ ವರ್ಷ ಆರಂಭದ ತಿಂಗಳು"
+
+msgid "From"
+msgstr "ಇಂದ"
+
+msgid "Full (post, reverse)"
+msgstr "ಪೂರ್ಣ (ಪೋಸ್ಟ್, ಹಿಮ್ಮುಖ)"
+
+msgid "Go to Dashboard"
+msgstr "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹೋಗಿ"
+
+msgid "Go to Parties"
+msgstr "ಪಕ್ಷಗಾರರ ಪುಟಕ್ಕೆ ಹೋಗಿ"
+
+msgid "Gross profit"
+msgstr "ಒಟ್ಟು ಲಾಭ"
+
+msgid "Help text"
+msgstr "ಸಹಾಯ ಪಠ್ಯ"
+
+msgid "History"
+msgstr "ಇತಿಹಾಸ"
+
+msgid "Home"
+msgstr "ಮುಖಪುಟ"
+
+msgid "IFSC / branch code"
+msgstr "IFSC / ಶಾಖೆ ಕೋಡ್"
+
+msgid "IP address"
+msgstr "IP ವಿಳಾಸ"
+
+msgid "In list"
+msgstr "ಪಟ್ಟಿಯಲ್ಲಿ"
+
+msgid "Inactive"
+msgstr "ನಿಷ್ಕ್ರಿಯ"
+
+msgid "Inactive parties"
+msgstr "ನಿಷ್ಕ್ರಿಯ ಪಕ್ಷಗಾರರು"
+
+msgid "Income"
+msgstr "ಆದಾಯ"
+
+msgid "Indian digit grouping (1,00,000)"
+msgstr "ಭಾರತೀಯ ಅಂಕೆ ಗುಂಪು (1,00,000)"
+
+msgid "Interest accrued, unpaid"
+msgstr "ಸಂಚಿತ, ಪಾವತಿಸದ ಬಡ್ಡಿ"
+
+msgid "Interest first"
+msgstr "ಮೊದಲು ಬಡ್ಡಿ"
+
+msgid "Inventory"
+msgstr "ದಾಸ್ತಾನು"
+
+msgid "Inventory costing method"
+msgstr "ದಾಸ್ತಾನು ಬೆಲೆ ವಿಧಾನ"
+
+msgid "Inventory value"
+msgstr "ದಾಸ್ತಾನಿನ ಮೌಲ್ಯ"
+
+#, python-format
+msgid "Journal %(n)s posted."
+msgstr "ಜರ್ನಲ್ %(n)s ಪೋಸ್ಟ್ ಆಗಿದೆ."
+
+msgid "Journal entries"
+msgstr "ಜರ್ನಲ್ ನಮೂದುಗಳು"
+
+msgid "Journal entry"
+msgstr "ಜರ್ನಲ್ ನಮೂದು"
+
+#, python-format
+msgid "Journal is not balanced: debits %(d)s, credits %(c)s."
+msgstr "ಜರ್ನಲ್ ಸಮತೋಲನವಿಲ್ಲ: ಡೆಬಿಟ್ %(d)s, ಕ್ರೆಡಿಟ್ %(c)s."
+
+msgid "Journal no."
+msgstr "ಜರ್ನಲ್ ಸಂಖ್ಯೆ"
+
+msgid "Journals"
+msgstr "ಜರ್ನಲ್‌ಗಳು"
+
+msgid "Label"
+msgstr "ಲೇಬಲ್"
+
+msgid "Label (English)"
+msgstr "ಲೇಬಲ್ (ಇಂಗ್ಲಿಷ್)"
+
+msgid "Label (Kannada)"
+msgstr "ಲೇಬಲ್ (ಕನ್ನಡ)"
+
+msgid "Language"
+msgstr "ಭಾಷೆ"
+
+msgid "Last 6 months"
+msgstr "ಕಳೆದ 6 ತಿಂಗಳು"
+
+msgid "Last login"
+msgstr "ಕೊನೆಯ ಲಾಗಿನ್"
+
+msgid "Last month"
+msgstr "ಕಳೆದ ತಿಂಗಳು"
+
+msgid "Leave empty to generate automatically."
+msgstr "ಸ್ವಯಂ ರಚನೆಗೆ ಖಾಲಿ ಬಿಡಿ."
+
+msgid "Lender"
+msgstr "ಸಾಲದಾತ"
+
+msgid "Lenders"
+msgstr "ಸಾಲದಾತರು"
+
+msgid "Letters, numbers and underscores only. Cannot be changed later."
+msgstr "ಅಕ್ಷರ, ಅಂಕೆ ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್ ಮಾತ್ರ. ನಂತರ ಬದಲಿಸಲಾಗದು."
+
+msgid "Liability"
+msgstr "ಹೊಣೆಗಾರಿಕೆ"
+
+msgid "Light"
+msgstr "ಲೈಟ್"
+
+msgid "Light / dark mode"
+msgstr "ಲೈಟ್ / ಡಾರ್ಕ್ ಮೋಡ್"
+
+msgid "Lines"
+msgstr "ಸಾಲುಗಳು"
+
+msgid "List view"
+msgstr "ಪಟ್ಟಿ ನೋಟ"
+
+msgid "Loan defaults (each loan can change these)"
+msgstr "ಸಾಲದ ಡೀಫಾಲ್ಟ್‌ಗಳು (ಪ್ರತಿ ಸಾಲ ಇವುಗಳನ್ನು ಬದಲಿಸಬಹುದು)"
+
+msgid ""
+"Loan money received or repaid is never counted as income or expense. Only "
+"interest is an expense."
+msgstr ""
+"ಪಡೆದ ಅಥವಾ ಮರುಪಾವತಿಸಿದ ಸಾಲದ ಹಣವನ್ನು ಆದಾಯ ಅಥವಾ ವೆಚ್ಚವೆಂದು ಎಣಿಸುವುದಿಲ್ಲ. ಬಡ್ಡಿ "
+"ಮಾತ್ರ ವೆಚ್ಚ."
+
+msgid "Loan outstanding by lender"
+msgstr "ಸಾಲದಾತರ ಪ್ರಕಾರ ಬಾಕಿ ಸಾಲ"
+
+msgid "Loan principal (separate)"
+msgstr "ಸಾಲದ ಅಸಲು (ಪ್ರತ್ಯೇಕ)"
+
+msgid "Loan principal outstanding"
+msgstr "ಬಾಕಿ ಸಾಲದ ಅಸಲು"
+
+msgid "Loans"
+msgstr "ಸಾಲಗಳು"
+
+msgid "Log in"
+msgstr "ಲಾಗಿನ್"
+
+msgid "Log out"
+msgstr "ಲಾಗ್ ಔಟ್"
+
+msgid "Logged in"
+msgstr "ಲಾಗಿನ್ ಆಗಿದೆ"
+
+msgid "Logged out"
+msgstr "ಲಾಗ್ ಔಟ್ ಆಗಿದೆ"
+
+msgid "Login failed"
+msgstr "ಲಾಗಿನ್ ವಿಫಲ"
+
+msgid "Logo"
+msgstr "ಲೋಗೋ"
+
+msgid "Logo must be smaller than 2 MB."
+msgstr "ಲೋಗೋ 2 MB ಗಿಂತ ಚಿಕ್ಕದಿರಬೇಕು."
+
+msgid "Long text"
+msgstr "ದೀರ್ಘ ಪಠ್ಯ"
+
+msgid "Main menu"
+msgstr "ಮುಖ್ಯ ಮೆನು"
+
+msgid "Menu"
+msgstr "ಮೆನು"
+
+msgid "Module"
+msgstr "ವಿಭಾಗ"
+
+msgid "Module access"
+msgstr "ವಿಭಾಗ ಪ್ರವೇಶ"
+
+msgid "Money in"
+msgstr "ಬಂದ ಹಣ"
+
+msgid "Money out"
+msgstr "ಹೋದ ಹಣ"
+
+msgid "Money, dates and year"
+msgstr "ಹಣ, ದಿನಾಂಕ ಮತ್ತು ವರ್ಷ"
+
+msgid "Name"
+msgstr "ಹೆಸರು"
+
+msgid "Name (Kannada)"
+msgstr "ಹೆಸರು (ಕನ್ನಡ)"
+
+msgid "Name, logo, currency, dates and financial year."
+msgstr "ಹೆಸರು, ಲೋಗೋ, ಕರೆನ್ಸಿ, ದಿನಾಂಕ ಮತ್ತು ಆರ್ಥಿಕ ವರ್ಷ."
+
+msgid "Net profit"
+msgstr "ನಿವ್ವಳ ಲಾಭ"
+
+msgid "New account"
+msgstr "ಹೊಸ ಖಾತೆ"
+
+msgid "New cash/bank account"
+msgstr "ಹೊಸ ನಗದು/ಬ್ಯಾಂಕ್ ಖಾತೆ"
+
+msgid "New field"
+msgstr "ಹೊಸ ಕ್ಷೇತ್ರ"
+
+msgid "New journal"
+msgstr "ಹೊಸ ಜರ್ನಲ್"
+
+msgid "New party"
+msgstr "ಹೊಸ ಪಕ್ಷಗಾರ"
+
+msgid "New password"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "New role"
+msgstr "ಹೊಸ ಪಾತ್ರ"
+
+msgid "New user"
+msgstr "ಹೊಸ ಬಳಕೆದಾರ"
+
+msgid "Next document will be"
+msgstr "ಮುಂದಿನ ದಾಖಲೆ ಸಂಖ್ಯೆ"
+
+msgid "Next number"
+msgstr "ಮುಂದಿನ ಸಂಖ್ಯೆ"
+
+msgid "Next phase"
+msgstr "ಮುಂದಿನ ಹಂತ"
+
+msgid "No access"
+msgstr "ಪ್ರವೇಶವಿಲ್ಲ"
+
+msgid "No accounts yet. Add your cash box and bank accounts to start."
+msgstr ""
+"ಇನ್ನೂ ಖಾತೆಗಳಿಲ್ಲ. ಆರಂಭಿಸಲು ನಿಮ್ಮ ನಗದು ಪೆಟ್ಟಿಗೆ ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆಗಳನ್ನು "
+"ಸೇರಿಸಿ."
+
+msgid "No custom fields yet."
+msgstr "ಇನ್ನೂ ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳಿಲ್ಲ."
+
+msgid "No expenses in this period."
+msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ವೆಚ್ಚಗಳಿಲ್ಲ."
+
+msgid "No history yet."
+msgstr "ಇನ್ನೂ ಇತಿಹಾಸವಿಲ್ಲ."
+
+msgid "No journal entries found."
+msgstr "ಜರ್ನಲ್ ನಮೂದುಗಳು ಸಿಗಲಿಲ್ಲ."
+
+msgid "No loans yet. The Vendor Loans module comes in Phase 4."
+msgstr "ಇನ್ನೂ ಸಾಲಗಳಿಲ್ಲ. ಮಾರಾಟಗಾರರ ಸಾಲ ವಿಭಾಗ ಹಂತ 4 ರಲ್ಲಿ ಬರುತ್ತದೆ."
+
+msgid "No opening balance"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕು ಇಲ್ಲ"
+
+msgid "No parties found."
+msgstr "ಪಕ್ಷಗಾರರು ಸಿಗಲಿಲ್ಲ."
+
+msgid "No postings yet."
+msgstr "ಇನ್ನೂ ಪೋಸ್ಟಿಂಗ್‌ಗಳಿಲ್ಲ."
+
+msgid "No transactions in this period."
+msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ವಹಿವಾಟುಗಳಿಲ್ಲ."
+
+msgid "Not balanced"
+msgstr "ಸಮತೋಲನವಿಲ್ಲ"
+
+msgid "Notes"
+msgstr "ಟಿಪ್ಪಣಿಗಳು"
+
+msgid "Nothing found."
+msgstr "ಏನೂ ಸಿಗಲಿಲ್ಲ."
+
+msgid "Nothing logged yet."
+msgstr "ಇನ್ನೂ ಏನೂ ದಾಖಲಾಗಿಲ್ಲ."
+
+msgid "Numbering saved."
+msgstr "ಸಂಖ್ಯಾಕ್ರಮ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Object"
+msgstr "ವಸ್ತು"
+
+msgid "Object manager (custom fields)"
+msgstr "ವಸ್ತು ನಿರ್ವಾಹಕ (ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳು)"
+
+msgid "One value per line"
+msgstr "ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ಮೌಲ್ಯ"
+
+msgid "Opening balance"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕು"
+
+msgid "Opening balance (when moving from old books)"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕು (ಹಳೆಯ ಪುಸ್ತಕಗಳಿಂದ ಬರುವಾಗ)"
+
+msgid "Opening balance amount"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕಿನ ಮೊತ್ತ"
+
+msgid "Opening balance date"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕಿನ ದಿನಾಂಕ"
+
+msgid "Opening balance type"
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕಿನ ಪ್ರಕಾರ"
+
+msgid "Opening balances are changed by editing the party or account."
+msgstr "ಆರಂಭಿಕ ಶಿಲ್ಕನ್ನು ಪಕ್ಷಗಾರ ಅಥವಾ ಖಾತೆಯನ್ನು ತಿದ್ದುವ ಮೂಲಕ ಬದಲಿಸಿ."
+
+msgid "Opening date"
+msgstr "ಆರಂಭದ ದಿನಾಂಕ"
+
+msgid "Other"
+msgstr "ಇತರ"
+
+msgid "Other bank/cash account"
+msgstr "ಇತರ ಬ್ಯಾಂಕ್/ನಗದು ಖಾತೆ"
+
+msgid "Outstanding principal"
+msgstr "ಬಾಕಿ ಅಸಲು"
+
+msgid "PIN code"
+msgstr "ಪಿನ್ ಕೋಡ್"
+
+msgid "Page not found."
+msgstr "ಪುಟ ಸಿಗಲಿಲ್ಲ."
+
+msgid "Parent account"
+msgstr "ಮೂಲ ಖಾತೆ"
+
+msgid "Parent must be of the same type."
+msgstr "ಮೂಲ ಖಾತೆ ಅದೇ ಪ್ರಕಾರದ್ದಾಗಿರಬೇಕು."
+
+msgid "Parties"
+msgstr "ಪಕ್ಷಗಾರರು"
+
+msgid "Party"
+msgstr "ಪಕ್ಷಗಾರ"
+
+#, python-format
+msgid "Party %(n)s created."
+msgstr "ಪಕ್ಷಗಾರ %(n)s ರಚಿಸಲಾಗಿದೆ."
+
+msgid "Party code"
+msgstr "ಪಕ್ಷಗಾರರ ಕೋಡ್"
+
+msgid "Party name"
+msgstr "ಪಕ್ಷಗಾರರ ಹೆಸರು"
+
+msgid "Party saved."
+msgstr "ಪಕ್ಷಗಾರ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Password changed."
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ."
+
+msgid "Passwords do not match."
+msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ."
+
+msgid "Payable"
+msgstr "ಕೊಡಬೇಕಾದದ್ದು"
+
+msgid "Performance"
+msgstr "ಕಾರ್ಯಕ್ಷಮತೆ"
+
+msgid "Permission change"
+msgstr "ಅನುಮತಿ ಬದಲಾವಣೆ"
+
+msgid "Phone"
+msgstr "ಫೋನ್"
+
+msgid "Picklist"
+msgstr "ಆಯ್ಕೆ ಪಟ್ಟಿ"
+
+msgid "Picklist values"
+msgstr "ಆಯ್ಕೆ ಪಟ್ಟಿಯ ಮೌಲ್ಯಗಳು"
+
+msgid "Please fix the highlighted fields."
+msgstr "ಗುರುತಿಸಿದ ಕ್ಷೇತ್ರಗಳನ್ನು ಸರಿಪಡಿಸಿ."
+
+msgid "Position"
+msgstr "ಸ್ಥಿತಿ"
+
+msgid "Post journal"
+msgstr "ಜರ್ನಲ್ ಪೋಸ್ಟ್ ಮಾಡಿ"
+
+msgid "Post this journal? Posted journals cannot be edited, only reversed."
+msgstr ""
+"ಈ ಜರ್ನಲ್ ಪೋಸ್ಟ್ ಮಾಡಬೇಕೆ? ಪೋಸ್ಟ್ ಆದ ಜರ್ನಲ್ ತಿದ್ದಲಾಗದು, ಹಿಮ್ಮುಖಗೊಳಿಸಬಹುದು "
+"ಮಾತ್ರ."
+
+msgid "Posted"
+msgstr "ಪೋಸ್ಟ್ ಆಗಿದೆ"
+
+msgid "Prefix"
+msgstr "ಪೂರ್ವಪ್ರತ್ಯಯ"
+
+msgid "Prefixes and next numbers for invoices, bills and journals."
+msgstr ""
+"ಇನ್‌ವಾಯ್ಸ್, ಬಿಲ್ ಮತ್ತು ಜರ್ನಲ್‌ಗಳಿಗೆ ಪೂರ್ವಪ್ರತ್ಯಯ ಮತ್ತು ಮುಂದಿನ ಸಂಖ್ಯೆಗಳು."
+
+msgid "Principal first"
+msgstr "ಮೊದಲು ಅಸಲು"
+
+msgid "Print"
+msgstr "ಮುದ್ರಿಸಿ"
+
+msgid "Products & Inventory"
+msgstr "ಉತ್ಪನ್ನಗಳು ಮತ್ತು ದಾಸ್ತಾನು"
+
+msgid "Purchases"
+msgstr "ಖರೀದಿಗಳು"
+
+msgid "Reason for reversal"
+msgstr "ಹಿಮ್ಮುಖಗೊಳಿಸುವ ಕಾರಣ"
+
+msgid "Receivable"
+msgstr "ಬರಬೇಕಾದದ್ದು"
+
+msgid "Receivable (they owe us)"
+msgstr "ಬರಬೇಕಾದದ್ದು (ಅವರು ನಮಗೆ ಕೊಡಬೇಕು)"
+
+msgid "Receivable/payable lines need a party."
+msgstr "ಬರಬೇಕಾದ/ಕೊಡಬೇಕಾದ ಸಾಲುಗಳಿಗೆ ಪಕ್ಷಗಾರ ಬೇಕು."
+
+msgid "Record"
+msgstr "ದಾಖಲೆ"
+
+msgid "Reference"
+msgstr "ಉಲ್ಲೇಖ"
+
+msgid "Remove line"
+msgstr "ಸಾಲು ತೆಗೆದುಹಾಕಿ"
+
+msgid "Reports"
+msgstr "ವರದಿಗಳು"
+
+msgid "Required"
+msgstr "ಕಡ್ಡಾಯ"
+
+msgid "Reversal"
+msgstr "ಹಿಮ್ಮುಖ ನಮೂದು"
+
+msgid "Reversal date"
+msgstr "ಹಿಮ್ಮುಖದ ದಿನಾಂಕ"
+
+msgid "Reversal reason"
+msgstr "ಹಿಮ್ಮುಖದ ಕಾರಣ"
+
+msgid "Reverse"
+msgstr "ಹಿಮ್ಮುಖಗೊಳಿಸಿ"
+
+msgid "Reverse this journal?"
+msgstr "ಈ ಜರ್ನಲ್ ಹಿಮ್ಮುಖಗೊಳಿಸಬೇಕೆ?"
+
+msgid "Reversed"
+msgstr "ಹಿಮ್ಮುಖಗೊಳಿಸಲಾಗಿದೆ"
+
+msgid "Reversed by"
+msgstr "ಹಿಮ್ಮುಖಗೊಳಿಸಿದ ನಮೂದು"
+
+#, python-format
+msgid "Reversed. Reversal journal: %(n)s"
+msgstr "ಹಿಮ್ಮುಖಗೊಳಿಸಲಾಗಿದೆ. ಹಿಮ್ಮುಖ ಜರ್ನಲ್: %(n)s"
+
+msgid "Role"
+msgstr "ಪಾತ್ರ"
+
+msgid "Role name"
+msgstr "ಪಾತ್ರದ ಹೆಸರು"
+
+msgid "Role saved."
+msgstr "ಪಾತ್ರ ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Roles"
+msgstr "ಪಾತ್ರಗಳು"
+
+msgid "Roles and permissions"
+msgstr "ಪಾತ್ರಗಳು ಮತ್ತು ಅನುಮತಿಗಳು"
+
+msgid "Sales"
+msgstr "ಮಾರಾಟ"
+
+msgid "Save"
+msgstr "ಉಳಿಸಿ"
+
+msgid "Savings account"
+msgstr "ಉಳಿತಾಯ ಖಾತೆ"
+
+msgid "Search"
+msgstr "ಹುಡುಕಿ"
+
+msgid "Search parties, journals, accounts… (press /)"
+msgstr "ಪಕ್ಷಗಾರರು, ಜರ್ನಲ್‌ಗಳು, ಖಾತೆಗಳನ್ನು ಹುಡುಕಿ… (/ ಒತ್ತಿ)"
+
+msgid "Search results"
+msgstr "ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು"
+
+msgid "Search this list…"
+msgstr "ಈ ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ…"
+
+msgid "Set access per module: none, view, edit or full."
+msgstr "ಪ್ರತಿ ವಿಭಾಗಕ್ಕೆ ಪ್ರವೇಶ ಹೊಂದಿಸಿ: ಇಲ್ಲ, ನೋಡು, ತಿದ್ದು ಅಥವಾ ಪೂರ್ಣ."
+
+msgid "Set password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ"
+
+#, python-format
+msgid "Set password: %(u)s"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ: %(u)s"
+
+msgid "Settings"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Settings change"
+msgstr "ಸೆಟ್ಟಿಂಗ್ ಬದಲಾವಣೆ"
+
+msgid "Settings saved."
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Setup"
+msgstr "ಸೆಟಪ್"
+
+msgid "Setup home"
+msgstr "ಸೆಟಪ್ ಮುಖಪುಟ"
+
+msgid "Show as column in list view"
+msgstr "ಪಟ್ಟಿ ನೋಟದಲ್ಲಿ ಕಾಲಂ ಆಗಿ ತೋರಿಸಿ"
+
+msgid ""
+"Something went wrong. Please try again. If it keeps happening, contact your "
+"administrator."
+msgstr ""
+"ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಮುಂದುವರಿದರೆ ನಿರ್ವಾಹಕರನ್ನು "
+"ಸಂಪರ್ಕಿಸಿ."
+
+msgid "Sorted by"
+msgstr "ವಿಂಗಡಣೆ"
+
+msgid "Source"
+msgstr "ಮೂಲ"
+
+msgid "Start with a letter; use only letters, numbers and underscores."
+msgstr "ಅಕ್ಷರದಿಂದ ಆರಂಭಿಸಿ; ಅಕ್ಷರ, ಅಂಕೆ ಮತ್ತು ಅಂಡರ್‌ಸ್ಕೋರ್ ಮಾತ್ರ ಬಳಸಿ."
+
+msgid "State"
+msgstr "ರಾಜ್ಯ"
+
+msgid "Statement"
+msgstr "ಸ್ಟೇಟ್‌ಮೆಂಟ್"
+
+msgid "Status"
+msgstr "ಸ್ಥಿತಿ"
+
+msgid "Supplier"
+msgstr "ಪೂರೈಕೆದಾರ"
+
+msgid "Supplier payables"
+msgstr "ಪೂರೈಕೆದಾರರಿಗೆ ಕೊಡಬೇಕಾದದ್ದು"
+
+msgid "Suppliers"
+msgstr "ಪೂರೈಕೆದಾರರು"
+
+msgid "Suppliers we owe"
+msgstr "ನಾವು ಕೊಡಬೇಕಾದ ಪೂರೈಕೆದಾರರು"
+
+msgid "Tax / GST number"
+msgstr "ತೆರಿಗೆ / GST ಸಂಖ್ಯೆ"
+
+msgid "Text"
+msgstr "ಪಠ್ಯ"
+
+msgid "The next number cannot be lowered (it would create duplicate numbers)."
+msgstr "ಮುಂದಿನ ಸಂಖ್ಯೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಲಾಗದು (ನಕಲಿ ಸಂಖ್ಯೆಗಳು ಬರುತ್ತವೆ)."
+
+msgid "Theme"
+msgstr "ಥೀಮ್"
+
+msgid "They owe us (receivable)"
+msgstr "ಅವರು ನಮಗೆ ಕೊಡಬೇಕು (ಬರಬೇಕಾದದ್ದು)"
+
+msgid "This account already has postings and cannot become a group."
+msgstr "ಈ ಖಾತೆಯಲ್ಲಿ ಈಗಾಗಲೇ ಪೋಸ್ಟಿಂಗ್‌ಗಳಿವೆ, ಗುಂಪು ಖಾತೆ ಆಗಲಾರದು."
+
+msgid "This entry reverses"
+msgstr "ಈ ನಮೂದು ಹಿಮ್ಮುಖಗೊಳಿಸುವುದು"
+
+msgid "This financial year"
+msgstr "ಈ ಆರ್ಥಿಕ ವರ್ಷ"
+
+msgid "This journal is already reversed or is itself a reversal."
+msgstr "ಈ ಜರ್ನಲ್ ಈಗಾಗಲೇ ಹಿಮ್ಮುಖವಾಗಿದೆ ಅಥವಾ ಸ್ವತಃ ಹಿಮ್ಮುಖ ನಮೂದು."
+
+msgid "This month"
+msgstr "ಈ ತಿಂಗಳು"
+
+msgid "This party code is already used."
+msgstr "ಈ ಪಕ್ಷಗಾರರ ಕೋಡ್ ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ."
+
+msgid "Timezone"
+msgstr "ಸಮಯ ವಲಯ"
+
+msgid "To"
+msgstr "ವರೆಗೆ"
+
+msgid "To hide a field, mark it inactive. Saved values are kept."
+msgstr "ಕ್ಷೇತ್ರ ಮರೆಮಾಡಲು ಅದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ. ಉಳಿಸಿದ ಮೌಲ್ಯಗಳು ಉಳಿಯುತ್ತವೆ."
+
+msgid "Total"
+msgstr "ಒಟ್ಟು"
+
+msgid "Totals and closing balance"
+msgstr "ಒಟ್ಟು ಮತ್ತು ಮುಕ್ತಾಯ ಶಿಲ್ಕು"
+
+msgid "Trade payable (we owe them)"
+msgstr "ವ್ಯಾಪಾರ ಬಾಕಿ (ನಾವು ಅವರಿಗೆ ಕೊಡಬೇಕು)"
+
+msgid ""
+"Trade statement: sales, purchases, receipts and payments. Loans are shown "
+"separately."
+msgstr ""
+"ವ್ಯಾಪಾರ ಸ್ಟೇಟ್‌ಮೆಂಟ್: ಮಾರಾಟ, ಖರೀದಿ, ಸ್ವೀಕೃತಿ ಮತ್ತು ಪಾವತಿಗಳು. ಸಾಲಗಳನ್ನು "
+"ಪ್ರತ್ಯೇಕವಾಗಿ ತೋರಿಸಲಾಗಿದೆ."
+
+msgid "Trial balance"
+msgstr "ಟ್ರಯಲ್ ಬ್ಯಾಲೆನ್ಸ್"
+
+msgid "Type"
+msgstr "ಪ್ರಕಾರ"
+
+msgid "Type at least 2 letters to search."
+msgstr "ಹುಡುಕಲು ಕನಿಷ್ಠ 2 ಅಕ್ಷರ ಟೈಪ್ ಮಾಡಿ."
+
+msgid "Type cannot be changed after creation."
+msgstr "ರಚಿಸಿದ ನಂತರ ಪ್ರಕಾರ ಬದಲಿಸಲಾಗದು."
+
+msgid "Unpaid loan interest"
+msgstr "ಪಾವತಿಸದ ಸಾಲದ ಬಡ್ಡಿ"
+
+msgid "Updated"
+msgstr "ನವೀಕರಿಸಲಾಗಿದೆ"
+
+msgid "Upload a PNG, JPG, GIF or WEBP image."
+msgstr "PNG, JPG, GIF ಅಥವಾ WEBP ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ."
+
+msgid "Use 0 to 4 decimal places."
+msgstr "0 ರಿಂದ 4 ದಶಮಾಂಶ ಸ್ಥಾನ ಬಳಸಿ."
+
+msgid "Use 1 to 10 digits."
+msgstr "1 ರಿಂದ 10 ಅಂಕೆ ಬಳಸಿ."
+
+msgid "User"
+msgstr "ಬಳಕೆದಾರ"
+
+msgid "User Management"
+msgstr "ಬಳಕೆದಾರ ನಿರ್ವಹಣೆ"
+
+msgid "User created."
+msgstr "ಬಳಕೆದಾರ ರಚಿಸಲಾಗಿದೆ."
+
+msgid "User updated."
+msgstr "ಬಳಕೆದಾರ ನವೀಕರಿಸಲಾಗಿದೆ."
+
+msgid "Username"
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು"
+
+msgid "Users"
+msgstr "ಬಳಕೆದಾರರು"
+
+msgid "Vendor Loans"
+msgstr "ಮಾರಾಟಗಾರರ ಸಾಲಗಳು"
+
+msgid "View"
+msgstr "ನೋಡು"
+
+msgid "We owe them (payable)"
+msgstr "ನಾವು ಅವರಿಗೆ ಕೊಡಬೇಕು (ಕೊಡಬೇಕಾದದ್ದು)"
+
+msgid "Website"
+msgstr "ವೆಬ್‌ಸೈಟ್"
+
+msgid "Weighted average"
+msgstr "ತೂಕದ ಸರಾಸರಿ"
+
+msgid "When"
+msgstr "ಯಾವಾಗ"
+
+msgid "Who changed what, and when."
+msgstr "ಯಾರು ಏನನ್ನು ಯಾವಾಗ ಬದಲಿಸಿದರು."
+
+msgid "Whole number"
+msgstr "ಪೂರ್ಣ ಸಂಖ್ಯೆ"
+
+msgid "Wrong username or password. Please try again."
+msgstr "ತಪ್ಪು ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "You cannot deactivate or remove admin rights from your own account."
+msgstr ""
+"ನಿಮ್ಮದೇ ಖಾತೆಯನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಅಥವಾ ನಿರ್ವಾಹಕ ಹಕ್ಕು ತೆಗೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "You do not have access to this page."
+msgstr "ಈ ಪುಟಕ್ಕೆ ನಿಮಗೆ ಪ್ರವೇಶವಿಲ್ಲ."
+
+#, python-format
+msgid "%(n)s item"
+msgid_plural "%(n)s items"
+msgstr[0] "%(n)s ಐಟಂಗಳು"
+msgstr[1] "%(n)s ಐಟಂಗಳು"
+
+#, python-format
+msgid "%(n)s field"
+msgid_plural "%(n)s fields"
+msgstr[0] "%(n)s ಕ್ಷೇತ್ರಗಳು"
+msgstr[1] "%(n)s ಕ್ಷೇತ್ರಗಳು"
+
+#, python-format
+msgid "%(n)s user"
+msgid_plural "%(n)s users"
+msgstr[0] "%(n)s ಬಳಕೆದಾರರು"
+msgstr[1] "%(n)s ಬಳಕೆದಾರರು"
+
+#, python-format
+msgid "%(n)s role"
+msgid_plural "%(n)s roles"
+msgstr[0] "%(n)s ಪಾತ್ರಗಳು"
+msgstr[1] "%(n)s ಪಾತ್ರಗಳು"
+
+msgid "Create account and start"
+msgstr "ಖಾತೆ ರಚಿಸಿ ಮತ್ತು ಆರಂಭಿಸಿ"
+
+msgid "Step 1 of 1: create the owner account. You can add staff later."
+msgstr "ಹಂತ 1/1: ಮಾಲೀಕರ ಖಾತೆ ರಚಿಸಿ. ಸಿಬ್ಬಂದಿಯನ್ನು ನಂತರ ಸೇರಿಸಬಹುದು."
+
+msgid "Use letters, numbers and @ . + - _ only."
+msgstr "ಅಕ್ಷರ, ಅಂಕೆ ಮತ್ತು @ . + - _ ಮಾತ್ರ ಬಳಸಿ."
+
+msgid "Welcome"
+msgstr "ಸ್ವಾಗತ"
+
+msgid "Welcome to Business ERP"
+msgstr "ವ್ಯಾಪಾರ ERP ಗೆ ಸ್ವಾಗತ"
+
+msgid "Welcome! Your ERP is ready."
+msgstr "ಸ್ವಾಗತ! ನಿಮ್ಮ ERP ಸಿದ್ಧವಾಗಿದೆ."
+
+msgid "Your name"
+msgstr "ನಿಮ್ಮ ಹೆಸರು"

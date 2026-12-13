@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/build/
+/dist/
+*.spec.bak
+.venv/
+venv/
+*.sqlite3
+erp_config.ini
+packaging/icon.icns
+icon.iconset/
+dmg/

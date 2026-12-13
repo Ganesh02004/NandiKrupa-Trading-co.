@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Journals" %}{% endblock %}
+{% block content %}
+<div class="erp-card">
+  <div class="page-head mb-0 pb-2"><div class="obj-icon bg-obj-journal"><i class="bi bi-journal-text"></i></div>
+    <div><p class="eyebrow">{% trans "Accounting" %}</p><h1>{% trans "Journal entries" %}</h1></div>
+    <div class="actions">
+      <a class="btn btn-neutral" href="{% url 'accounting:account_list' %}"><i class="bi bi-diagram-3"></i> {% trans "Chart of accounts" %}</a>
+      {% if access.accounting >= 3 %}<a class="btn btn-primary" href="{% url 'accounting:journal_create' %}"><i class="bi bi-plus-lg"></i> {% trans "New journal" %}</a>{% endif %}
+    </div></div>
+  <div class="px-3 pb-3 d-flex flex-wrap gap-2 align-items-end">
+    {% include "partials/date_filter.html" %}
+    <form method="get" class="d-flex gap-2 ms-auto">{% if request.GET.account %}<input type="hidden" name="account" value="{{ request.GET.account }}">{% endif %}
+      <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="">{% trans "All statuses" %}</option>
+        <option value="POSTED" {% if status == 'POSTED' %}selected{% endif %}>{% trans "Posted" %}</option>
+        <option value="REVERSED" {% if status == 'REVERSED' %}selected{% endif %}>{% trans "Reversed" %}</option></select>
+      <input type="search" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% trans 'Search this list…' %}"></form>
+  </div>
+  {% if request.GET.account %}<div class="px-3 pb-2"><span class="scope-tag"><i class="bi bi-funnel"></i> {% trans "Filtered by account" %}</span> <a class="small" href="{% url 'accounting:journal_list' %}">{% trans "Clear" %}</a></div>{% endif %}
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Journal no." %}</th><th>{% trans "Date" %}</th><th>{% trans "Description" %}</th><th>{% trans "Reference" %}</th><th>{% trans "Status" %}</th><th>{% trans "Created by" %}</th><th class="num">{% trans "Amount" %}</th></tr></thead>
+    <tbody>{% for e in page %}<tr>
+      <td><a class="fw-semibold" href="{% url 'accounting:journal_detail' e.pk %}">{{ e.number }}</a></td><td>{{ e.date|bizdate }}</td>
+      <td>{{ e.description }}</td><td>{{ e.reference }}</td>
+      <td>{% if e.status == "REVERSED" %}<span class="badge text-bg-warning">{% trans "Reversed" %}</span>{% elif e.is_reversal %}<span class="badge text-bg-info">{% trans "Reversal" %}</span>{% else %}<span class="badge text-bg-success">{% trans "Posted" %}</span>{% endif %}</td>
+      <td>{{ e.created_by|default:"" }}</td><td class="num">{{ e.total|money }}</td></tr>
+    {% empty %}<tr><td colspan="7"><div class="empty-state"><i class="bi bi-journal"></i>{% trans "No journal entries found." %}</div></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

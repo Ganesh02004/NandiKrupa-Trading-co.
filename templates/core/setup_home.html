@@ -1,0 +1,26 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Setup" %}{% endblock %}
+{% block setup_content %}
+<div class="erp-card page-head"><div class="obj-icon bg-obj-setup"><i class="bi bi-gear"></i></div>
+  <div><p class="eyebrow">{% trans "Setup" %}</p><h1>{% trans "Customise your ERP" %}</h1></div></div>
+<div class="row g-3">
+  {% if access.settings %}
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:custom_field_list' %}"><div class="kpi-label"><span class="kpi-icon c-orange"><i class="bi bi-ui-checks"></i></span>{% trans "Object manager (custom fields)" %}</div>
+    <div class="mt-2">{% trans "Add your own fields to parties and accounts. No coding needed." %}</div><div class="small text-body-secondary mt-1">{% blocktrans count n=field_count %}{{ n }} field{% plural %}{{ n }} fields{% endblocktrans %}</div></a></div>
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:business_settings' %}"><div class="kpi-label"><span class="kpi-icon c-blue"><i class="bi bi-building"></i></span>{% trans "Company settings" %}</div>
+    <div class="mt-2">{% trans "Name, logo, currency, dates and financial year." %}</div></a></div>
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:sequence_list' %}"><div class="kpi-label"><span class="kpi-icon c-teal"><i class="bi bi-123"></i></span>{% trans "Document numbering" %}</div>
+    <div class="mt-2">{% trans "Prefixes and next numbers for invoices, bills and journals." %}</div></a></div>
+  {% endif %}
+  {% if access.users %}
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:user_list' %}"><div class="kpi-label"><span class="kpi-icon c-green"><i class="bi bi-person-gear"></i></span>{% trans "Users" %}</div>
+    <div class="mt-2">{% trans "Add staff and choose what each person can see." %}</div><div class="small text-body-secondary mt-1">{% blocktrans count n=user_count %}{{ n }} user{% plural %}{{ n }} users{% endblocktrans %}</div></a></div>
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:role_list' %}"><div class="kpi-label"><span class="kpi-icon c-purple"><i class="bi bi-shield-lock"></i></span>{% trans "Roles and permissions" %}</div>
+    <div class="mt-2">{% trans "Set access per module: none, view, edit or full." %}</div><div class="small text-body-secondary mt-1">{% blocktrans count n=role_count %}{{ n }} role{% plural %}{{ n }} roles{% endblocktrans %}</div></a></div>
+  {% endif %}
+  {% if access.settings %}
+  <div class="col-md-6"><a class="erp-card kpi" href="{% url 'core:audit_list' %}"><div class="kpi-label"><span class="kpi-icon c-red"><i class="bi bi-clock-history"></i></span>{% trans "Audit log" %}</div>
+    <div class="mt-2">{% trans "Who changed what, and when." %}</div></a></div>
+  {% endif %}
+</div>
+{% endblock %}

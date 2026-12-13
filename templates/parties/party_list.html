@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Parties" %}{% endblock %}
+{% block content %}
+<div class="erp-card">
+  <div class="page-head mb-0 pb-2">
+    <div class="obj-icon bg-obj-party"><i class="bi bi-people"></i></div>
+    <div>
+      <p class="eyebrow">{% trans "Parties" %}</p>
+      <form method="get"><select name="view" class="form-select list-view-select" onchange="this.form.submit()" aria-label="{% trans 'List view' %}">
+        {% for key, label in list_views %}<option value="{{ key }}" {% if key == view %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></form>
+    </div>
+    <div class="actions">
+      <a class="btn btn-neutral" href="{% url 'parties:export' %}?{{ request.GET.urlencode }}"><i class="bi bi-download"></i> {% trans "Export CSV" %}</a>
+      {% if can_edit %}<a class="btn btn-primary" href="{% url 'parties:create' %}"><i class="bi bi-plus-lg"></i> {% trans "New party" %}</a>{% endif %}
+    </div>
+  </div>
+  <div class="px-3 pb-3 d-flex gap-2 flex-wrap align-items-center">
+    <span class="small text-body-secondary">{% blocktrans count n=page.paginator.count %}{{ n }} item{% plural %}{{ n }} items{% endblocktrans %} · {% trans "Sorted by" %} {{ request.GET.sort|default:_("Name") }}</span>
+    <form method="get" class="ms-auto d-flex gap-2"><input type="hidden" name="view" value="{{ view }}">
+      <input type="search" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="{% trans 'Search this list…' %}" style="min-width:220px">
+    </form>
+  </div>
+  <div class="table-responsive">
+  <table class="table table-erp">
+    <thead><tr>
+      <th>{% sort_link "name" _("Party name") %}</th>
+      <th>{% sort_link "code" _("Code") %}</th>
+      <th>{% trans "Roles" %}</th>
+      <th>{% sort_link "phone" _("Phone") %}</th>
+      <th>{% sort_link "city" _("City") %}</th>
+      {% for cf in custom_fields %}<th>{{ cf.label }}</th>{% endfor %}
+      <th class="num">{% sort_link "receivable" _("Receivable") %}</th>
+      <th class="num">{% sort_link "payable" _("Payable") %}</th>
+    </tr></thead>
+    <tbody>
+    {% for p in page %}
+      <tr>
+        <td><a href="{% url 'parties:detail' p.pk %}" class="fw-semibold">{{ p.name }}</a>{% if not p.is_active %} <span class="badge text-bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+        <td class="text-body-secondary">{{ p.code }}</td>
+        <td>{% for k, label in p.roles %}<span class="badge badge-role me-1">{{ label }}</span>{% endfor %}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.city }}</td>
+        {% for cf in custom_fields %}<td>{{ p|custom_value:cf }}</td>{% endfor %}
+        <td class="num {% if p.receivable > 0 %}pos{% endif %}">{% if p.receivable %}{{ p.receivable|money }}{% else %}—{% endif %}</td>
+        <td class="num {% if p.payable > 0 %}neg{% endif %}">{% if p.payable %}{{ p.payable|money }}{% else %}—{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="20"><div class="empty-state"><i class="bi bi-people"></i>{% trans "No parties found." %}
+        {% if can_edit %}<div class="mt-2"><a class="btn btn-primary btn-sm" href="{% url 'parties:create' %}">{% trans "Create the first party" %}</a></div>{% endif %}</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

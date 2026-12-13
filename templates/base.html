@@ -1,0 +1,84 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}" data-bs-theme="{% if user.is_authenticated %}{{ current_theme }}{% else %}light{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "Business ERP" %}{% endblock %} · {{ biz.business_name }}</title>
+  {% if not user.is_authenticated %}<script>try{var t=localStorage.getItem("erp-theme");if(t)document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}</script>{% endif %}
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/erp.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% block body %}
+<header class="erp-header">
+  <button class="icon-btn" type="button" data-sidebar-toggle aria-label="{% trans 'Menu' %}"><i class="bi bi-list"></i></button>
+  <a class="erp-logo" href="{% url 'dashboard:home' %}">
+    {% if biz.logo %}<img src="{% url 'core:logo' %}" alt="">{% else %}<span class="mark"><i class="bi bi-grid-3x3-gap-fill"></i></span>{% endif %}
+    <span class="d-none d-md-inline">{{ biz.business_name }}</span>
+  </a>
+  <form class="erp-search" action="{% url 'core:search' %}" method="get" role="search">
+    <i class="bi bi-search"></i>
+    <input class="form-control" type="search" name="q" value="{{ q|default:'' }}" placeholder="{% trans 'Search parties, journals, accounts… (press /)' %}" aria-label="{% trans 'Search' %}">
+  </form>
+  <form action="{% url 'set_language' %}" method="post" class="d-none d-sm-block">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="btn-group btn-group-sm" role="group" aria-label="{% trans 'Language' %}">
+      <button type="submit" name="language" value="en" class="btn {% if LANG == 'en' %}btn-primary{% else %}btn-neutral{% endif %}">EN</button>
+      <button type="submit" name="language" value="kn" class="btn {% if LANG == 'kn' %}btn-primary{% else %}btn-neutral{% endif %}">ಕನ್ನಡ</button>
+    </div>
+  </form>
+  <button class="icon-btn" type="button" data-theme-toggle data-url="{% url 'core:set_theme' %}" title="{% trans 'Light / dark mode' %}" aria-label="{% trans 'Light / dark mode' %}">
+    <i class="bi bi-circle-half"></i>
+  </button>
+  {% if can_setup %}<a class="icon-btn" href="{% url 'core:setup_home' %}" title="{% trans 'Setup' %}" aria-label="{% trans 'Setup' %}"><i class="bi bi-gear"></i></a>{% endif %}
+  <div class="dropdown">
+    <button class="btn p-0 border-0" data-bs-toggle="dropdown" aria-label="{% trans 'Account' %}">
+      <span class="avatar">{{ user.first_name|default:user.username|slice:":1" }}</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+      <li class="px-3 py-2"><div class="fw-semibold">{{ user.get_full_name|default:user.username }}</div>
+        <div class="small text-body-secondary">{% if user.is_superuser %}{% trans "Administrator" %}{% else %}{{ user.profile.role|default:"—" }}{% endif %}</div></li>
+      <li class="d-sm-none"><hr class="dropdown-divider"></li>
+      <li class="d-sm-none px-3">
+        <form action="{% url 'set_language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-sm btn-neutral w-100" name="language" value="{% if LANG == 'kn' %}en{% else %}kn{% endif %}">{% if LANG == 'kn' %}English{% else %}ಕನ್ನಡ{% endif %}</button></form></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>{% trans "Log out" %}</button></form></li>
+    </ul>
+  </div>
+</header>
+<div class="erp-shell">
+  <nav class="erp-sidebar" aria-label="{% trans 'Main menu' %}">
+    {% for item in nav_items %}
+      {% if item.ready %}
+      <a class="nav-link {% if active_nav == item.key %}active{% endif %}" href="{{ item.url }}" title="{{ item.label }}"><i class="bi {{ item.icon }}"></i><span class="label">{{ item.label }}</span></a>
+      {% else %}
+      <span class="nav-link disabled" title="{{ item.label }}"><i class="bi {{ item.icon }}"></i><span class="label">{{ item.label }}</span><span class="badge text-bg-light soon">{% trans "Next phase" %}</span></span>
+      {% endif %}
+    {% endfor %}
+    {% if can_setup %}
+      <div class="section">{% trans "Administration" %}</div>
+      <a class="nav-link {% if active_nav == 'setup' %}active{% endif %}" href="{% url 'core:setup_home' %}"><i class="bi bi-gear"></i><span class="label">{% trans "Setup" %}</span></a>
+    {% endif %}
+  </nav>
+  <main class="erp-main" id="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  {% for m in messages %}
+  <div class="toast align-items-center text-bg-{{ m.tags|default:'info' }} border-0" role="alert" aria-live="assertive">
+    <div class="d-flex"><div class="toast-body">{{ m }}</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button></div>
+  </div>
+  {% endfor %}
+</div>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/erp.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

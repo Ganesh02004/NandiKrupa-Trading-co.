@@ -1,0 +1,12 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block setup_content %}
+<form method="post" enctype="multipart/form-data" class="erp-card" novalidate>{% csrf_token %}
+  <div class="erp-card-header"><h2>{{ title }}</h2></div>
+  <div class="erp-card-body">
+    {% include "partials/form_errors.html" %}
+    <div class="row">{% for f in form %}{% if f.is_hidden %}{{ f }}{% else %}<div class="col-md-6">{% include "partials/field.html" with field=f %}</div>{% endif %}{% endfor %}</div>
+  </div>
+  <div class="sticky-actions"><a class="btn btn-neutral" href="{{ back }}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

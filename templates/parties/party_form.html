@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<form method="post" class="erp-card mx-auto" style="max-width:980px" novalidate>{% csrf_token %}
+  <div class="page-head mb-0">
+    <div class="obj-icon bg-obj-party"><i class="bi bi-person-vcard"></i></div>
+    <div><p class="eyebrow">{% trans "Party" %}</p><h1>{{ title }}</h1></div>
+  </div>
+  <div class="erp-card-body pt-0">
+    {% include "partials/form_errors.html" %}
+    <div class="form-section">{% trans "Basic information" %}</div>
+    <div class="row">
+      <div class="col-md-8">{% include "partials/field.html" with field=form.name %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.code %}</div>
+    </div>
+    <label class="form-label">{% trans "Roles" %} <span class="req">*</span></label>
+    <div class="d-flex flex-wrap gap-4 mb-3">
+      {% for f in form %}{% if f.name == "is_customer" or f.name == "is_supplier" or f.name == "is_lender" or f.name == "is_other" %}
+        <div class="form-check">{{ f }} <label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label></div>
+      {% endif %}{% endfor %}
+    </div>
+    <div class="form-section">{% trans "Contact details" %}</div>
+    <div class="row">
+      <div class="col-md-4">{% include "partials/field.html" with field=form.contact_person %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.phone %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.email %}</div>
+      <div class="col-12">{% include "partials/field.html" with field=form.address %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.city %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.state %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.pincode %}</div>
+      {% if form.tax_id %}<div class="col-md-4">{% include "partials/field.html" with field=form.tax_id %}</div>{% endif %}
+      <div class="col-md-4">{% include "partials/field.html" with field=form.credit_days %}</div>
+    </div>
+    <div class="form-section">{% trans "Opening balance (when moving from old books)" %}</div>
+    <div class="row">
+      <div class="col-md-4">{% include "partials/field.html" with field=form.opening_type %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.opening_balance %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.opening_date %}</div>
+    </div>
+    {% if party %}<p class="small text-body-secondary"><i class="bi bi-info-circle"></i> {% trans "Changing the opening balance reverses the old opening entry and posts a new one. Both stay in the history." %}</p>{% endif %}
+    {% if form.custom_fields %}
+    <div class="form-section">{% trans "Additional information" %}</div>
+    <div class="row">{% for f in form.custom_bound_fields %}<div class="col-md-6">{% include "partials/field.html" with field=f %}</div>{% endfor %}</div>
+    {% endif %}
+    <div class="form-section">{% trans "Other" %}</div>
+    {% include "partials/field.html" with field=form.notes %}
+    {% include "partials/field.html" with field=form.is_active %}
+  </div>
+  <div class="sticky-actions">
+    <a class="btn btn-neutral" href="{% if party %}{% url 'parties:detail' party.pk %}{% else %}{% url 'parties:list' %}{% endif %}">{% trans "Cancel" %}</a>
+    <button class="btn btn-primary" type="submit">{% trans "Save" %}</button>
+  </div>
+</form>
+{% endblock %}

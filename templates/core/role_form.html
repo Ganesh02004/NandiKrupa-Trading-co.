@@ -1,0 +1,15 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Role" %}{% endblock %}
+{% block setup_content %}
+<form method="post" class="erp-card" novalidate>{% csrf_token %}
+  <div class="erp-card-header"><h2>{% if role.pk %}{{ role.name }}{% else %}{% trans "New role" %}{% endif %}</h2></div>
+  <div class="erp-card-body">
+    {% include "partials/form_errors.html" %}
+    <div class="row"><div class="col-md-5">{% include "partials/field.html" with field=form.name %}</div><div class="col-md-7">{% include "partials/field.html" with field=form.description %}</div></div>
+    <div class="form-section">{% trans "Module access" %}</div>
+    <div class="table-responsive"><table class="table table-erp"><thead><tr><th>{% trans "Module" %}</th><th style="width:260px">{% trans "Access level" %}</th></tr></thead>
+      <tbody>{% for f in form.module_fields %}<tr><td>{{ f.label }}</td><td>{{ f }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+  <div class="sticky-actions"><a class="btn btn-neutral" href="{% url 'core:role_list' %}">{% trans "Cancel" %}</a><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>
+</form>
+{% endblock %}

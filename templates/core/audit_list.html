@@ -1,0 +1,23 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Audit log" %}{% endblock %}
+{% block setup_content %}
+<div class="erp-card">
+  <div class="erp-card-header flex-wrap gap-2"><h2>{% trans "Audit log" %}</h2>
+    <form method="get" class="ms-auto d-flex flex-wrap gap-2">
+      <select name="action" class="form-select form-select-sm" style="width:auto"><option value="">{% trans "All actions" %}</option>
+        {% for k, label in actions %}<option value="{{ k }}" {% if k == action %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <input type="date" name="from" value="{{ request.GET.from }}" class="form-control form-control-sm" style="width:auto">
+      <input type="date" name="to" value="{{ request.GET.to }}" class="form-control form-control-sm" style="width:auto">
+      <input type="search" name="q" value="{{ q }}" class="form-control form-control-sm" style="width:auto" placeholder="{% trans 'Search this list…' %}">
+      <button class="btn btn-sm btn-neutral">{% trans "Apply" %}</button></form></div>
+  <div class="table-responsive"><table class="table table-erp small">
+    <thead><tr><th>{% trans "When" %}</th><th>{% trans "User" %}</th><th>{% trans "Action" %}</th><th>{% trans "Record" %}</th><th>{% trans "Changes" %}</th><th>{% trans "IP address" %}</th></tr></thead>
+    <tbody>{% for a in page %}<tr><td class="text-nowrap">{{ a.timestamp|date:"d-m-Y H:i:s" }}</td><td>{{ a.username|default:"—" }}</td><td>{{ a.get_action_display }}</td>
+      <td>{{ a.object_repr }}<div class="text-body-secondary">{{ a.model }}</div></td>
+      <td style="max-width:380px">{% for k, v in a.changes.items %}<div class="text-truncate" title="{{ v }}"><b>{{ k }}</b>: {% if v.from is not None or v.to is not None %}{{ v.from|default:"—" }} → {{ v.to|default:"—" }}{% else %}{{ v }}{% endif %}</div>{% endfor %}</td>
+      <td class="font-monospace">{{ a.ip_address|default:"" }}</td></tr>
+    {% empty %}<tr><td colspan="6" class="empty-state">{% trans "Nothing logged yet." %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

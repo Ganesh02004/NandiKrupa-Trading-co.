@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Search" %}{% endblock %}
+{% block content %}
+<div class="erp-card page-head"><div class="obj-icon bg-obj-journal"><i class="bi bi-search"></i></div>
+  <div><p class="eyebrow">{% trans "Search results" %}</p><h1>“{{ q }}”</h1></div></div>
+{% if q|length < 2 %}<div class="erp-card empty-state">{% trans "Type at least 2 letters to search." %}</div>
+{% elif not total %}<div class="erp-card empty-state"><i class="bi bi-search"></i>{% trans "Nothing found." %}</div>
+{% else %}
+{% if results.parties %}<div class="erp-card mb-3"><div class="erp-card-header"><i class="bi bi-people"></i><h2>{% trans "Parties" %}</h2></div>
+  <table class="table table-erp"><tbody>{% for p in results.parties %}<tr><td><a class="fw-semibold" href="{% url 'parties:detail' p.pk %}">{{ p.name }}</a></td><td>{{ p.code }}</td><td>{{ p.phone }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if results.journals %}<div class="erp-card mb-3"><div class="erp-card-header"><i class="bi bi-journal-text"></i><h2>{% trans "Journal entries" %}</h2></div>
+  <table class="table table-erp"><tbody>{% for e in results.journals %}<tr><td><a class="fw-semibold" href="{% url 'accounting:journal_detail' e.pk %}">{{ e.number }}</a></td><td>{{ e.date|bizdate }}</td><td>{{ e.description }}</td><td class="num">{{ e.total|money }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if results.accounts %}<div class="erp-card mb-3"><div class="erp-card-header"><i class="bi bi-bank"></i><h2>{% trans "Cash and bank accounts" %}</h2></div>
+  <table class="table table-erp"><tbody>{% for a in results.accounts %}<tr><td><a class="fw-semibold" href="{% url 'accounting:fa_detail' a.pk %}">{{ a.name }}</a></td><td>{{ a.get_account_type_display }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endif %}
+{% endblock %}

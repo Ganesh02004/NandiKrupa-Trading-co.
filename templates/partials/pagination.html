@@ -1,0 +1,11 @@
+{% load i18n erp %}{% if page.paginator.num_pages > 1 %}
+<div class="d-flex align-items-center justify-content-between px-3 py-2 border-top small">
+  <span class="text-body-secondary">{% blocktrans with a=page.start_index b=page.end_index n=page.paginator.count %}{{ a }}–{{ b }} of {{ n }}{% endblocktrans %}</span>
+  <nav><ul class="pagination pagination-sm m-0">
+    {% if page.has_previous %}<li class="page-item"><a class="page-link" href="{% page_url page.previous_page_number %}">‹</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ page.number }} / {{ page.paginator.num_pages }}</span></li>
+    {% if page.has_next %}<li class="page-item"><a class="page-link" href="{% page_url page.next_page_number %}">›</a></li>{% endif %}
+  </ul></nav>
+</div>{% elif page.paginator.count %}
+<div class="px-3 py-2 border-top small text-body-secondary">{% blocktrans count n=page.paginator.count %}{{ n }} item{% plural %}{{ n }} items{% endblocktrans %}</div>
+{% endif %}

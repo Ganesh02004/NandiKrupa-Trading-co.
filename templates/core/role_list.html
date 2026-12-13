@@ -1,0 +1,19 @@
+{% extends "core/setup_base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Roles and permissions" %}{% endblock %}
+{% block setup_content %}
+<div class="erp-card">
+  <div class="erp-card-header"><h2>{% trans "Roles and permissions" %}</h2>{% if access.users >= 2 %}<a class="btn btn-primary btn-sm ms-auto" href="{% url 'core:role_create' %}"><i class="bi bi-plus-lg"></i> {% trans "New role" %}</a>{% endif %}</div>
+  <div class="table-responsive"><table class="table table-erp small">
+    <thead><tr><th>{% trans "Role" %}</th>{% for k, label in modules %}<th class="text-center">{{ label }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>{% for r in roles %}<tr><td class="fw-semibold">{{ r.name }}<div class="text-body-secondary fw-normal">{{ r.description }}</div></td>
+      {% for k, label in modules %}{% with lv=r.permissions|get_item:k %}<td class="text-center">
+        {% if lv == 3 %}<i class="bi bi-check-circle-fill text-success" title="{% trans 'Full (post, reverse)' %}"></i>{% elif lv == 2 %}<i class="bi bi-pencil-fill text-primary" title="{% trans 'Create & edit' %}"></i>{% elif lv == 1 %}<i class="bi bi-eye-fill text-body-secondary" title="{% trans 'View' %}"></i>{% else %}<i class="bi bi-dash text-body-tertiary" title="{% trans 'No access' %}"></i>{% endif %}
+      </td>{% endwith %}{% endfor %}
+      <td>{% if access.users >= 2 %}<a class="btn btn-sm btn-link" href="{% url 'core:role_edit' r.pk %}">{% trans "Edit" %}</a>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="erp-card-body small text-body-secondary">
+    <i class="bi bi-check-circle-fill text-success"></i> {% trans "Full (post, reverse)" %} ·
+    <i class="bi bi-pencil-fill text-primary"></i> {% trans "Create & edit" %} ·
+    <i class="bi bi-eye-fill"></i> {% trans "View" %} · <i class="bi bi-dash"></i> {% trans "No access" %}</div>
+</div>
+{% endblock %}

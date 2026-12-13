@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Chart of accounts" %}{% endblock %}
+{% block content %}
+<div class="erp-card page-head"><div class="obj-icon bg-obj-journal"><i class="bi bi-diagram-3"></i></div>
+  <div><p class="eyebrow">{% trans "Accounting" %}</p><h1>{% trans "Chart of accounts" %}</h1></div>
+  <div class="actions">
+    <form method="get" class="d-flex gap-2"><input type="date" name="as_of" value="{{ as_of|date:'Y-m-d' }}" class="form-control form-control-sm"><button class="btn btn-sm btn-neutral">{% trans "Apply" %}</button></form>
+    {% if access.accounting >= 3 %}<a class="btn btn-primary" href="{% url 'accounting:account_create' %}"><i class="bi bi-plus-lg"></i> {% trans "New account" %}</a>{% endif %}
+  </div></div>
+<div class="erp-card"><div class="table-responsive"><table class="table table-erp">
+  <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Account name" %}</th><th>{% trans "Type" %}</th><th class="num">{% blocktrans with d=as_of|bizdate %}Balance as of {{ d }}{% endblocktrans %}</th><th></th></tr></thead>
+  <tbody>{% for r in rows %}<tr class="{% if r.is_group %}fw-semibold{% endif %}">
+    <td class="font-monospace">{{ r.a.code }}</td>
+    <td style="padding-left:calc({{ r.depth }} * 1.5rem + .75rem)">{% if r.is_group %}<i class="bi bi-folder2 me-1"></i>{% endif %}
+      <a href="{% url 'accounting:journal_list' %}?account={{ r.a.pk }}">{{ r.a.display_name }}</a>{% if not r.a.is_active %} <span class="badge text-bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+    <td>{{ r.a.get_account_type_display }}</td><td class="num {% if r.balance < 0 %}neg{% endif %}">{{ r.balance|money }}</td>
+    <td class="text-end">{% if access.accounting >= 3 %}<a class="btn btn-sm btn-link" href="{% url 'accounting:account_edit' r.a.pk %}">{% trans "Edit" %}</a>{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Log in" %}{% endblock %}
+{% block body %}
+{% get_current_language as LANG %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="text-center mb-4">
+      <div class="erp-logo justify-content-center mb-2"><span class="mark" style="width:52px;height:52px;font-size:1.6rem"><i class="bi bi-grid-3x3-gap-fill"></i></span></div>
+      <h1 class="h4 fw-bold mb-0">{{ biz.business_name }}</h1>
+      <div class="text-body-secondary small">{% trans "Business ERP" %}</div>
+    </div>
+    <div class="erp-card p-4">
+      <h2 class="h5 mb-3">{% trans "Log in" %}</h2>
+      {% if form.errors %}<div class="alert alert-danger py-2">{% trans "Wrong username or password. Please try again." %}</div>{% endif %}
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="mb-3"><label class="form-label" for="id_username">{% trans "Username" %}</label>{{ form.username }}</div>
+        <div class="mb-3"><label class="form-label" for="id_password">{% trans "Password" %}</label>{{ form.password }}</div>
+        <button class="btn btn-primary btn-lg w-100" type="submit">{% trans "Log in" %}</button>
+      </form>
+    </div>
+    <div class="d-flex justify-content-center gap-2 mt-3">
+      <form action="{% url 'set_language' %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="btn-group btn-group-sm">
+          <button name="language" value="en" class="btn {% if LANG == 'en' %}btn-primary{% else %}btn-neutral{% endif %}">English</button>
+          <button name="language" value="kn" class="btn {% if LANG == 'kn' %}btn-primary{% else %}btn-neutral{% endif %}">ಕನ್ನಡ</button>
+        </div></form>
+      <button class="icon-btn" type="button" data-theme-toggle title="{% trans 'Light / dark mode' %}"><i class="bi bi-circle-half"></i></button>
+    </div>
+  </div>
+</div>
+{% endblock %}

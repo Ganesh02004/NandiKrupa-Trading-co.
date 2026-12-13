@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{{ entry.number }}{% endblock %}
+{% block content %}
+<div class="erp-card mb-3">
+  <div class="page-head mb-0"><div class="obj-icon bg-obj-journal"><i class="bi bi-journal-text"></i></div>
+    <div><p class="eyebrow">{% trans "Journal entry" %}</p><h1>{{ entry.number }}
+      {% if entry.status == "REVERSED" %}<span class="badge text-bg-warning fs-6 align-middle">{% trans "Reversed" %}</span>{% elif entry.is_reversal %}<span class="badge text-bg-info fs-6 align-middle">{% trans "Reversal" %}</span>{% else %}<span class="badge text-bg-success fs-6 align-middle">{% trans "Posted" %}</span>{% endif %}</h1></div>
+    <div class="actions">
+      <button class="btn btn-neutral" onclick="window.print()"><i class="bi bi-printer"></i> {% trans "Print" %}</button>
+      {% if can_reverse %}<button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#reverseModal"><i class="bi bi-arrow-counterclockwise"></i> {% trans "Reverse" %}</button>{% endif %}
+    </div></div>
+  <div class="highlights">
+    <div><div class="hl-label">{% trans "Date" %}</div><div class="hl-value">{{ entry.date|bizdate }}</div></div>
+    <div><div class="hl-label">{% trans "Description" %}</div><div class="hl-value">{{ entry.description }}</div></div>
+    <div><div class="hl-label">{% trans "Reference" %}</div><div class="hl-value">{{ entry.reference|default:"—" }}</div></div>
+    <div><div class="hl-label">{% trans "Source" %}</div><div class="hl-value">{{ entry.source_type }}</div></div>
+    <div><div class="hl-label">{% trans "Created by" %}</div><div class="hl-value">{{ entry.created_by|default:"—" }} · {{ entry.created_at|date:"d-m-Y H:i" }}</div></div>
+  </div>
+  {% if reversed_by %}<div class="alert alert-warning m-3 mt-0"><i class="bi bi-arrow-counterclockwise"></i> {% trans "Reversed by" %} <a href="{% url 'accounting:journal_detail' reversed_by.pk %}">{{ reversed_by.number }}</a> — {{ entry.reversal_reason }}</div>{% endif %}
+  {% if entry.reversal_of %}<div class="alert alert-info m-3 mt-0"><i class="bi bi-info-circle"></i> {% trans "This entry reverses" %} <a href="{% url 'accounting:journal_detail' entry.reversal_of.pk %}">{{ entry.reversal_of.number }}</a> — {{ entry.reversal_reason }}</div>{% endif %}
+</div>
+<div class="erp-card">
+  <div class="erp-card-header"><h2>{% trans "Lines" %}</h2>{% if total_debit == total_credit %}<span class="badge text-bg-success ms-auto"><i class="bi bi-check2"></i> {% trans "Balanced" %}</span>{% endif %}</div>
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Account" %}</th><th>{% trans "Party" %}</th><th>{% trans "Description" %}</th><th class="num">{% trans "Debit" %}</th><th class="num">{% trans "Credit" %}</th></tr></thead>
+    <tbody>{% for l in lines %}<tr><td>{{ l.account }}</td><td>{% if l.party %}<a href="{% url 'parties:detail' l.party.pk %}">{{ l.party.name }}</a>{% endif %}</td><td>{{ l.description }}</td>
+      <td class="num">{% if l.debit %}{{ l.debit|amount }}{% endif %}</td><td class="num">{% if l.credit %}{{ l.credit|amount }}{% endif %}</td></tr>{% endfor %}
+      <tr class="fw-bold border-top"><td colspan="3">{% trans "Total" %}</td><td class="num">{{ total_debit|amount }}</td><td class="num">{{ total_credit|amount }}</td></tr></tbody>
+  </table></div>
+</div>
+{% if can_reverse %}
+<div class="modal fade" id="reverseModal" tabindex="-1"><div class="modal-dialog"><form method="post" action="{% url 'accounting:journal_reverse' entry.pk %}" class="modal-content">{% csrf_token %}
+  <div class="modal-header"><h5 class="modal-title">{% trans "Reverse this journal?" %}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body">
+    <p class="small">{% trans "A new journal with opposite amounts will be posted. The original stays visible. This cannot be undone." %}</p>
+    {% include "partials/field.html" with field=reverse_form.reason %}{% include "partials/field.html" with field=reverse_form.date %}
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">{% trans "Cancel" %}</button><button class="btn btn-danger">{% trans "Reverse" %}</button></div>
+</form></div></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Company settings" %}{% endblock %}
+{% block setup_content %}
+<form method="post" enctype="multipart/form-data" class="erp-card" novalidate>{% csrf_token %}
+  <div class="erp-card-header"><h2>{% trans "Company settings" %}</h2></div>
+  <div class="erp-card-body">
+    {% include "partials/form_errors.html" %}
+    <fieldset {% if not can_edit %}disabled{% endif %}>
+    <div class="form-section">{% trans "Business" %}</div>
+    <div class="row">
+      <div class="col-md-6">{% include "partials/field.html" with field=form.business_name %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.logo %}</div>
+      <div class="col-md-12">{% include "partials/field.html" with field=form.address %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.phone %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.email %}</div>
+    </div>
+    <div class="form-section">{% trans "Money, dates and year" %}</div>
+    <div class="row">
+      <div class="col-md-4">{% include "partials/field.html" with field=form.currency_code %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.currency_symbol %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.currency_decimals %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.timezone %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.date_format %}</div>
+      <div class="col-md-4">{% include "partials/field.html" with field=form.fy_start_month %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.indian_number_format %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.tax_enabled %}</div>
+    </div>
+    <div class="form-section">{% trans "Inventory" %}</div>
+    <div class="row">
+      <div class="col-md-6"><label class="form-label">{% trans "Inventory costing method" %}</label><div class="form-control-plaintext fw-semibold">{% trans "Weighted average" %}</div></div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.allow_negative_stock %}</div>
+    </div>
+    <div class="form-section">{% trans "Loan defaults (each loan can change these)" %}</div>
+    <div class="row">
+      <div class="col-md-6">{% include "partials/field.html" with field=form.loan_default_day_count %}</div>
+      <div class="col-md-6">{% include "partials/field.html" with field=form.loan_default_allocation %}</div>
+    </div>
+    </fieldset>
+  </div>
+  {% if can_edit %}<div class="sticky-actions"><button class="btn btn-primary" type="submit">{% trans "Save" %}</button></div>{% endif %}
+</form>
+{% endblock %}

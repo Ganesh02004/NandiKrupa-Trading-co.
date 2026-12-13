@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n erp %}
+{% block title %}{% trans "Cash & Bank" %}{% endblock %}
+{% block content %}
+<div class="erp-card page-head">
+  <div class="obj-icon bg-obj-account"><i class="bi bi-bank"></i></div>
+  <div><p class="eyebrow">{% trans "Cash & Bank" %}</p><h1>{% trans "Cash and bank accounts" %}</h1></div>
+  <div class="actions">
+    {% if access.cashbank >= 2 %}<a class="btn btn-primary" href="{% url 'accounting:fa_create' %}"><i class="bi bi-plus-lg"></i> {% trans "New account" %}</a>{% endif %}
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="erp-card kpi"><div class="kpi-label"><span class="kpi-icon c-teal"><i class="bi bi-cash-stack"></i></span>{% trans "Cash in hand" %}</div><div class="kpi-value">{{ cash_total|money }}</div></div></div>
+  <div class="col-md-4"><div class="erp-card kpi"><div class="kpi-label"><span class="kpi-icon c-blue"><i class="bi bi-bank"></i></span>{% trans "Bank balance" %}</div><div class="kpi-value">{{ bank_total|money }}</div></div></div>
+  <div class="col-md-4"><div class="erp-card kpi"><div class="kpi-label">{% trans "Balance as of" %}</div>
+    <form method="get" class="d-flex gap-2 mt-1"><input type="hidden" name="show" value="{{ show }}"><input type="date" name="as_of" value="{{ as_of|date:'Y-m-d' }}" class="form-control form-control-sm"><button class="btn btn-sm btn-neutral">{% trans "Apply" %}</button></form></div></div>
+</div>
+<div class="erp-card">
+  <div class="erp-card-header"><h2>{% trans "Accounts" %}</h2>
+    <div class="btn-group btn-group-sm ms-auto">
+      <a class="btn {% if show == 'active' %}btn-primary{% else %}btn-neutral{% endif %}" href="?show=active">{% trans "Active" %}</a>
+      <a class="btn {% if show == 'inactive' %}btn-primary{% else %}btn-neutral{% endif %}" href="?show=inactive">{% trans "Inactive" %}</a>
+      <a class="btn {% if show == 'all' %}btn-primary{% else %}btn-neutral{% endif %}" href="?show=all">{% trans "All" %}</a>
+    </div></div>
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Account name" %}</th><th>{% trans "Account type" %}</th><th>{% trans "Bank name" %}</th><th>{% trans "Account number / reference" %}</th>
+      {% for cf in custom_fields %}<th>{{ cf.label }}</th>{% endfor %}<th class="num">{% trans "Balance" %}</th></tr></thead>
+    <tbody>{% for r in rows %}<tr>
+      <td><a class="fw-semibold" href="{% url 'accounting:fa_detail' r.fa.pk %}">{{ r.fa.name }}</a>{% if not r.fa.is_active %} <span class="badge text-bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+      <td>{{ r.fa.get_account_type_display }}</td><td>{{ r.fa.bank_name }}</td><td class="font-monospace">{{ r.fa.masked_number }}</td>
+      {% for cf in custom_fields %}<td>{{ r.fa|custom_value:cf }}</td>{% endfor %}
+      <td class="num fw-semibold {% if r.balance < 0 %}neg{% endif %}">{{ r.balance|money }}</td></tr>
+    {% empty %}<tr><td colspan="20"><div class="empty-state"><i class="bi bi-bank"></i>{% trans "No accounts yet. Add your cash box and bank accounts to start." %}</div></td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

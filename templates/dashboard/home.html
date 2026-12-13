@@ -1,0 +1,115 @@
+{% extends "base.html" %}{% load i18n erp static %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block content %}
+<div class="erp-card page-head">
+  <div class="obj-icon bg-obj-dash"><i class="bi bi-speedometer2"></i></div>
+  <div><p class="eyebrow">{% trans "Home" %}</p><h1>{% trans "Dashboard" %}</h1></div>
+  <form method="get" class="actions align-items-end">
+    <select name="period" class="form-select form-select-sm" style="width:auto" onchange="this.form.querySelector('.custom-dates').classList.toggle('d-none', this.value!=='custom'); if(this.value!=='custom') this.form.submit();">
+      <option value="month" {% if preset == 'month' %}selected{% endif %}>{% trans "This month" %}</option>
+      <option value="last_month" {% if preset == 'last_month' %}selected{% endif %}>{% trans "Last month" %}</option>
+      <option value="fy" {% if preset == 'fy' %}selected{% endif %}>{% trans "This financial year" %}</option>
+      <option value="custom" {% if preset == 'custom' %}selected{% endif %}>{% trans "Custom dates" %}</option>
+    </select>
+    <span class="custom-dates d-flex gap-1 {% if preset != 'custom' %}d-none{% endif %}">
+      <input type="date" name="from" value="{{ start|date:'Y-m-d' }}" class="form-control form-control-sm">
+      <input type="date" name="to" value="{{ end|date:'Y-m-d' }}" class="form-control form-control-sm">
+      <button class="btn btn-sm btn-primary">{% trans "Apply" %}</button>
+    </span>
+  </form>
+</div>
+
+{% if show_fin %}
+<div class="d-flex align-items-center gap-2 mb-2">
+  <h2 class="h6 fw-bold m-0">{% trans "Position" %}</h2>
+  <span class="scope-tag"><i class="bi bi-calendar-check"></i> {% blocktrans with d=end|bizdate %}Balance as of {{ d }}{% endblocktrans %}</span>
+</div>
+<div class="row g-3 mb-4">
+  {% for c in cards_balance %}
+  <div class="col-6 col-md-4 col-xl-3"><a class="erp-card kpi" href="{{ c.url }}">
+    <div class="kpi-label"><span class="kpi-icon c-{{ c.color }}"><i class="bi {{ c.icon }}"></i></span>{{ c.label }}</div>
+    <div class="kpi-value {% if c.value < 0 %}neg{% endif %}">{{ c.value|money }}</div>
+  </a></div>
+  {% endfor %}
+</div>
+
+<div class="d-flex align-items-center gap-2 mb-2">
+  <h2 class="h6 fw-bold m-0">{% trans "Performance" %}</h2>
+  <span class="scope-tag"><i class="bi bi-calendar-range"></i> {% blocktrans with a=start|bizdate b=end|bizdate %}Activity from {{ a }} to {{ b }}{% endblocktrans %}</span>
+</div>
+<div class="row g-3 mb-4">
+  {% for c in cards_period %}
+  <div class="col-6 col-md-4 col-xl"><a class="erp-card kpi" href="{{ c.url }}">
+    <div class="kpi-label"><span class="kpi-icon c-{{ c.color }}"><i class="bi {{ c.icon }}"></i></span>{{ c.label }}</div>
+    <div class="kpi-value {% if c.value < 0 %}neg{% endif %}">{{ c.value|money }}</div>
+  </a></div>
+  {% endfor %}
+</div>
+<p class="small text-body-secondary mb-4"><i class="bi bi-info-circle"></i> {% trans "Loan money received or repaid is never counted as income or expense. Only interest is an expense." %}</p>
+
+<div class="row g-3">
+  <div class="col-lg-8"><div class="erp-card h-100">
+    <div class="erp-card-header"><h2>{% trans "Cash received vs cash paid" %}</h2><span class="scope-tag ms-auto">{% trans "Last 6 months" %}</span></div>
+    <div class="erp-card-body"><canvas id="cashChart" height="120"></canvas></div>
+  </div></div>
+  <div class="col-lg-4"><div class="erp-card h-100">
+    <div class="erp-card-header"><h2>{% trans "Expense breakdown" %}</h2></div>
+    <div class="erp-card-body">{% if charts.expenses.values %}<canvas id="expChart" height="220"></canvas>{% else %}<div class="empty-state"><i class="bi bi-pie-chart"></i>{% trans "No expenses in this period." %}</div>{% endif %}</div>
+  </div></div>
+  {% if show_loans %}
+  <div class="col-lg-6"><div class="erp-card h-100">
+    <div class="erp-card-header"><h2>{% trans "Loan outstanding by lender" %}</h2></div>
+    <div class="erp-card-body">{% if charts.loans.values %}<canvas id="loanChart" height="160"></canvas>{% else %}<div class="empty-state"><i class="bi bi-cash-coin"></i>{% trans "No loans yet. The Vendor Loans module comes in Phase 4." %}</div>{% endif %}</div>
+  </div></div>
+  {% endif %}
+  {% if counts %}
+  <div class="col-lg-6"><div class="erp-card h-100">
+    <div class="erp-card-header"><h2>{% trans "Parties" %}</h2></div>
+    <div class="erp-card-body"><div class="row text-center g-2">
+      <div class="col"><a class="erp-card kpi" href="{% url 'parties:list' %}?view=customers"><div class="kpi-label justify-content-center">{% trans "Customers" %}</div><div class="kpi-value">{{ counts.customers }}</div></a></div>
+      <div class="col"><a class="erp-card kpi" href="{% url 'parties:list' %}?view=suppliers"><div class="kpi-label justify-content-center">{% trans "Suppliers" %}</div><div class="kpi-value">{{ counts.suppliers }}</div></a></div>
+      <div class="col"><a class="erp-card kpi" href="{% url 'parties:list' %}?view=lenders"><div class="kpi-label justify-content-center">{% trans "Lenders" %}</div><div class="kpi-value">{{ counts.lenders }}</div></a></div>
+    </div></div>
+  </div></div>
+  {% endif %}
+</div>
+{{ charts|json_script:"chart-data" }}
+{% else %}
+<div class="erp-card empty-state"><i class="bi bi-shield-lock"></i>{% trans "Financial figures are hidden for your role." %}
+  {% if counts %}<div class="mt-3"><a href="{% url 'parties:list' %}" class="btn btn-primary">{% trans "Go to Parties" %}</a></div>{% endif %}</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if show_fin %}
+<script src="{% static 'vendor/js/chart.umd.js' %}"></script>
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  const charts = [];
+  const palette = ["#0176d3","#2e844a","#dd7a01","#7526e3","#0b827c","#ba0517","#c23934","#3c97dd","#8b46ff"];
+  function style() {
+    const dark = document.documentElement.getAttribute("data-bs-theme") === "dark";
+    Chart.defaults.color = dark ? "#a0a6b0" : "#706e6b";
+    Chart.defaults.borderColor = dark ? "#2f343d" : "#e5e5e5";
+  }
+  const fmt = v => "{{ biz.currency_symbol }}" + Number(v).toLocaleString("en-IN", {maximumFractionDigits: 0});
+  function draw() {
+    charts.forEach(c => c.destroy()); charts.length = 0; style();
+    charts.push(new Chart(document.getElementById("cashChart"), { type: "bar",
+      data: { labels: data.cash.labels, datasets: [
+        { label: "{% trans 'Money in' %}", data: data.cash.in, backgroundColor: "#2e844a", borderRadius: 4 },
+        { label: "{% trans 'Money out' %}", data: data.cash.out, backgroundColor: "#dd7a01", borderRadius: 4 }]},
+      options: { responsive: true, scales: { y: { ticks: { callback: fmt } } }, plugins: { tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.raw) } } } } }));
+    const e = document.getElementById("expChart");
+    if (e) charts.push(new Chart(e, { type: "doughnut", data: { labels: data.expenses.labels, datasets: [{ data: data.expenses.values, backgroundColor: palette }] },
+      options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => c.label + ": " + fmt(c.raw) } } } } }));
+    const l = document.getElementById("loanChart");
+    if (l && data.loans) charts.push(new Chart(l, { type: "bar", data: { labels: data.loans.labels, datasets: [{ label: "{% trans 'Outstanding principal' %}", data: data.loans.values, backgroundColor: "#ba0517", borderRadius: 4 }] },
+      options: { indexAxis: "y", scales: { x: { ticks: { callback: fmt } } } } }));
+  }
+  draw();
+  document.addEventListener("erp:theme", draw);
+})();
+</script>
+{% endif %}
+{% endblock %}

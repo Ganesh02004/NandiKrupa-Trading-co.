@@ -1,0 +1,24 @@
+{% extends "core/setup_base.html" %}{% load i18n %}
+{% block title %}{% trans "Object manager (custom fields)" %}{% endblock %}
+{% block setup_content %}
+<div class="erp-card">
+  <div class="erp-card-header flex-wrap"><h2>{% trans "Object manager (custom fields)" %}</h2>
+    <div class="ms-auto d-flex gap-2">
+      <form method="get"><select name="object" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="">{% trans "All objects" %}</option>
+        {% for k, label in entities %}<option value="{{ k }}" {% if k == entity %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></form>
+      {% if access.settings >= 2 %}<a class="btn btn-primary btn-sm text-nowrap" href="{% url 'core:custom_field_create' %}{% if entity %}?object={{ entity }}{% endif %}"><i class="bi bi-plus-lg"></i> {% trans "New field" %}</a>{% endif %}
+    </div></div>
+  <div class="erp-card-body py-2 small text-body-secondary"><i class="bi bi-lightbulb"></i> {% trans "Fields you add here appear straight away on the form, the record page, and (if you choose) as list columns and in CSV exports." %}</div>
+  <div class="table-responsive"><table class="table table-erp">
+    <thead><tr><th>{% trans "Object" %}</th><th>{% trans "Label" %}</th><th>{% trans "API name" %}</th><th>{% trans "Field type" %}</th><th>{% trans "Required" %}</th><th>{% trans "In list" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+    <tbody>{% for f in fields %}<tr>
+      <td>{{ f.get_entity_display }}</td><td class="fw-semibold">{{ f.label }}{% if f.label_kn and f.label_kn != f.label %}<div class="small text-body-secondary fw-normal">{{ f.label_kn }}</div>{% endif %}</td>
+      <td class="font-monospace small">{{ f.key }}</td><td>{{ f.get_field_type_display }}</td>
+      <td>{% if f.required %}<i class="bi bi-check2"></i>{% endif %}</td><td>{% if f.show_in_list %}<i class="bi bi-check2"></i>{% endif %}</td>
+      <td>{% if f.is_active %}<span class="badge text-bg-success">{% trans "Active" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+      <td>{% if access.settings >= 2 %}<a class="btn btn-sm btn-link" href="{% url 'core:custom_field_edit' f.pk %}">{% trans "Edit" %}</a>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="8"><div class="empty-state"><i class="bi bi-ui-checks"></i>{% trans "No custom fields yet." %}</div></td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}
