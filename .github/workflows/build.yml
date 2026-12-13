@@ -25,8 +25,20 @@ jobs:
   windows:
     needs: test
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: C:\erp
     steps:
-      - uses: actions/checkout@v4
+      # Windows cannot use folder names that end with "." (the repository name does),
+      # so the code is fetched into C:\erp instead of using actions/checkout.
+      - name: Get the code
+        working-directory: C:\
+        shell: pwsh
+        run: |
+          git init erp
+          cd erp
+          git fetch --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout FETCH_HEAD
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt pyinstaller
@@ -39,7 +51,9 @@ jobs:
           $env:ERP_VERSION = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "1.0.0" }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging\installer.iss
       - uses: actions/upload-artifact@v4
-        with: { name: BusinessERP-Windows, path: dist/BusinessERP-Setup-*.exe }
+        with:
+          name: BusinessERP-Windows
+          path: C:\erp\dist\BusinessERP-Setup-*.exe
 
   macos:
     needs: test
